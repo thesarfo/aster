@@ -1,0 +1,8 @@
+bin/
+obj/
+BenchmarkDotNet.Artifacts/
+.idea/
+.vs/
+.vscode/
+*.user
+.DS_Store

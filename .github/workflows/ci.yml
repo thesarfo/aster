@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Build
+        run: dotnet build -c Release
+      - name: Benchmark smoke run
+        # Proves the harness runs end to end. CI numbers are noise; real runs happen on pinned hardware.
+        run: dotnet run -c Release --no-build --project bench/Aster.Benchmarks -- --filter '*EmptyBenchmark*' --job dry

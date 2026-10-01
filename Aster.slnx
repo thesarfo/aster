@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/bench/">
+    <Project Path="bench/Aster.Benchmarks/Aster.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Aster/Aster.csproj" />
+  </Folder>
+</Solution>
