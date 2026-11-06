@@ -6,20 +6,28 @@ internal interface IScheduler : IDisposable
     void Schedule(ActorCell cell);
 }
 
-/// <summary>One worker thread draining a shared run queue.</summary>
-internal sealed class SingleThreadScheduler : IScheduler
+/// <summary>
+/// Worker threads draining one shared run queue. Any worker can pick up any actor; the
+/// scheduled flag in <see cref="ActorCell"/> keeps a single actor on one worker at a time.
+/// </summary>
+internal sealed class SharedQueueScheduler : IScheduler
 {
     private readonly Queue<ActorCell> _runQueue = new();
-    private readonly Thread _worker;
+    private readonly Thread[] _workers;
     private readonly int _throughput;
     private bool _stopping;
 
-    public SingleThreadScheduler(int throughput)
+    public SharedQueueScheduler(int workerCount, int throughput)
     {
+        ArgumentOutOfRangeException.ThrowIfLessThan(workerCount, 1);
         ArgumentOutOfRangeException.ThrowIfLessThan(throughput, 1);
         _throughput = throughput;
-        _worker = new Thread(Run) { IsBackground = true, Name = "aster-worker-0" };
-        _worker.Start();
+        _workers = new Thread[workerCount];
+        for (var i = 0; i < workerCount; i++)
+        {
+            _workers[i] = new Thread(Run) { IsBackground = true, Name = $"aster-worker-{i}" };
+            _workers[i].Start();
+        }
     }
 
     public void Schedule(ActorCell cell)
@@ -36,12 +44,15 @@ internal sealed class SingleThreadScheduler : IScheduler
         lock (_runQueue)
         {
             _stopping = true;
-            Monitor.Pulse(_runQueue);
+            Monitor.PulseAll(_runQueue);
         }
 
-        if (Thread.CurrentThread != _worker)
+        foreach (var worker in _workers)
         {
-            _worker.Join();
+            if (worker != Thread.CurrentThread)
+            {
+                worker.Join();
+            }
         }
     }
 
