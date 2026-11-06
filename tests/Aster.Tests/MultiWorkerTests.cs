@@ -9,13 +9,18 @@ public class MultiWorkerTests
 
     private static Task Within(Task task) => task.WaitAsync(Timeout, TestContext.Current.CancellationToken);
 
-    [Fact]
-    public async Task NoActorRunsOnTwoWorkersAtOnce()
+    private static ActorSystemOptions Options(string mailbox) =>
+        new() { WorkerCount = Workers, MailboxFactory = () => Mailboxes.Create(mailbox) };
+
+    [Theory]
+    [InlineData("lock")]
+    [InlineData("mpsc")]
+    public async Task NoActorRunsOnTwoWorkersAtOnce(string mailbox)
     {
         const int actors = 16;
         const int senders = 8;
         const int perSenderPerActor = 2_000;
-        using var system = new ActorSystem(new ActorSystemOptions { WorkerCount = Workers });
+        using var system = new ActorSystem(Options(mailbox));
 
         var probes = Enumerable.Range(0, actors).Select(_ => new OverlapProbe(senders * perSenderPerActor)).ToList();
         var refs = probes.Select(probe => system.Spawn(() => probe)).ToList();
@@ -35,12 +40,14 @@ public class MultiWorkerTests
         Assert.All(probes, probe => Assert.False(probe.Overlapped));
     }
 
-    [Fact]
-    public async Task EachSendersMessagesArriveInOrder()
+    [Theory]
+    [InlineData("lock")]
+    [InlineData("mpsc")]
+    public async Task EachSendersMessagesArriveInOrder(string mailbox)
     {
         const int senders = 8;
         const int perSender = 20_000;
-        using var system = new ActorSystem(new ActorSystemOptions { WorkerCount = Workers });
+        using var system = new ActorSystem(Options(mailbox));
         var checker = new OrderChecker(senders, perSender);
         var actor = system.Spawn(() => checker);
 
@@ -58,12 +65,14 @@ public class MultiWorkerTests
 
     // Every message crosses to whichever worker is free, so a lost wakeup would leave the ball
     // stuck in a mailbox and the test would time out.
-    [Fact]
-    public async Task PingPongAcrossWorkersNeverStalls()
+    [Theory]
+    [InlineData("lock")]
+    [InlineData("mpsc")]
+    public async Task PingPongAcrossWorkersNeverStalls(string mailbox)
     {
         const int pairs = 8;
         const int roundTrips = 20_000;
-        using var system = new ActorSystem(new ActorSystemOptions { WorkerCount = Workers });
+        using var system = new ActorSystem(Options(mailbox));
 
         var done = Enumerable.Range(0, pairs).Select(_ => new TaskCompletionSource()).ToList();
         foreach (var tcs in done)
