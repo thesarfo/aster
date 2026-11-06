@@ -16,13 +16,3 @@ dotnet build -c Release
 ```bash
 scripts/bench.sh experiments/configs/m0-empty.conf
 ```
-
-Each run writes its config, a machine description and the BenchmarkDotNet results to
-`experiments/results/<time>-<commit>-<config>/`. Commit that folder with the experiment entry.
-
-## Layout
-
-- `src/Aster/` the runtime library
-- `bench/Aster.Benchmarks/` BenchmarkDotNet benchmarks
-- `experiments/configs/` run configs, one per experiment
-- `experiments/results/` raw results, committed
