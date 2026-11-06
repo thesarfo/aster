@@ -19,6 +19,8 @@ jobs:
           global-json-file: global.json
       - name: Build
         run: dotnet build -c Release
+      - name: Test
+        run: dotnet test -c Release --no-build
       - name: Benchmark smoke run
         # Proves the harness runs end to end. CI numbers are noise; real runs happen on pinned hardware.
         run: dotnet run -c Release --no-build --project bench/Aster.Benchmarks -- --filter '*EmptyBenchmark*' --job dry

@@ -5,4 +5,7 @@
   <Folder Name="/src/">
     <Project Path="src/Aster/Aster.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Aster.Tests/Aster.Tests.csproj" />
+  </Folder>
 </Solution>
