@@ -4,6 +4,9 @@ namespace Aster.Benchmarks;
 
 // K sender threads flood one actor. Shows how each mailbox holds up as more threads push into it
 // at once. The total message count stays fixed, so the result is ns per message whatever K is.
+//
+// Throughput (messages per actor turn) comes from the ASTER_THROUGHPUT environment variable, so a
+// run config can change it without new benchmark cases. Unset means 1.
 [MemoryDiagnoser]
 public class FanInBenchmark
 {
@@ -27,6 +30,7 @@ public class FanInBenchmark
     {
         _system = new ActorSystem(new ActorSystemOptions
         {
+            Throughput = int.Parse(Environment.GetEnvironmentVariable("ASTER_THROUGHPUT") ?? "1"),
             MailboxFactory = Mailbox switch
             {
                 "lock" => () => new LockMailbox(),
