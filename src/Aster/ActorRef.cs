@@ -7,7 +7,10 @@ public sealed class ActorRef
 
     internal ActorRef(ActorCell cell) => _cell = cell;
 
-    /// <summary>Sends a message without waiting for it to be processed.</summary>
+    /// <summary>
+    /// Sends a message without waiting for it to be processed. With a full <see cref="BoundedMailbox"/>
+    /// this may block, drop the message, or throw <see cref="MailboxFullException"/>, depending on its policy.
+    /// </summary>
     public void Tell(object message)
     {
         ArgumentNullException.ThrowIfNull(message);

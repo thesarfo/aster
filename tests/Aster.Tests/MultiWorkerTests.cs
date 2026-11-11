@@ -15,6 +15,7 @@ public class MultiWorkerTests
     [Theory]
     [InlineData("lock")]
     [InlineData("mpsc")]
+    [InlineData("bounded")]
     public async Task NoActorRunsOnTwoWorkersAtOnce(string mailbox)
     {
         const int actors = 16;
@@ -43,6 +44,7 @@ public class MultiWorkerTests
     [Theory]
     [InlineData("lock")]
     [InlineData("mpsc")]
+    [InlineData("bounded")]
     public async Task EachSendersMessagesArriveInOrder(string mailbox)
     {
         const int senders = 8;
@@ -68,6 +70,7 @@ public class MultiWorkerTests
     [Theory]
     [InlineData("lock")]
     [InlineData("mpsc")]
+    [InlineData("bounded")]
     public async Task PingPongAcrossWorkersNeverStalls(string mailbox)
     {
         const int pairs = 8;
