@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>Aster.Benchmarks.FanInBenchmark-20261111-092139</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, macOS Tahoe 26.6 (25G72) [Darwin 25.6.0]
+Apple M5, 1 CPU, 10 logical and 10 physical cores
+.NET SDK 10.0.403
+  [Host]     : .NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+  Job-QODFWI : .NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+</code></pre>
+<pre><code>EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0,ASTER_THROUGHPUT=32  IterationCount=10  IterationTime=1s  
+LaunchCount=3  WarmupCount=5  
+</code></pre>
+
+<table>
+<thead><tr><th>Method</th><th>Mailbox</th><th>Senders</th><th>Mean</th><th>Error</th><th>StdDev</th><th>Median</th><th>Gen0</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>Send</td><td>lock</td><td>1</td><td>63.79 ns</td><td>0.927 ns</td><td>1.388 ns</td><td>63.99 ns</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Send</td><td>lock</td><td>2</td><td>74.12 ns</td><td>0.313 ns</td><td>0.459 ns</td><td>74.13 ns</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Send</td><td>lock</td><td>4</td><td>96.87 ns</td><td>4.882 ns</td><td>7.156 ns</td><td>99.00 ns</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Send</td><td>lock</td><td>8</td><td>81.64 ns</td><td>0.521 ns</td><td>0.780 ns</td><td>81.61 ns</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Send</td><td>mpsc</td><td>1</td><td>60.19 ns</td><td>4.427 ns</td><td>6.489 ns</td><td>58.86 ns</td><td>0.0039</td><td>0.0002</td><td>0.0001</td><td>32 B</td>
+</tr><tr><td>Send</td><td>mpsc</td><td>2</td><td>67.71 ns</td><td>4.632 ns</td><td>6.642 ns</td><td>64.47 ns</td><td>0.0039</td><td>0.0002</td><td>0.0001</td><td>32 B</td>
+</tr><tr><td>Send</td><td>mpsc</td><td>4</td><td>94.69 ns</td><td>9.358 ns</td><td>13.716 ns</td><td>103.13 ns</td><td>0.0039</td><td>0.0020</td><td>0.0001</td><td>32 B</td>
+</tr><tr><td>Send</td><td>mpsc</td><td>8</td><td>85.37 ns</td><td>3.785 ns</td><td>5.428 ns</td><td>81.57 ns</td><td>0.0039</td><td>0.0020</td><td>0.0001</td><td>32 B</td>
+</tr></tbody></table>
+</body>
+</html>
