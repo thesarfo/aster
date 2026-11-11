@@ -6,6 +6,7 @@ internal static class Mailboxes
     {
         "lock" => new LockMailbox(),
         "mpsc" => new MpscMailbox(),
+        "bounded" => new BoundedMailbox(64, OverflowPolicy.Block),
         _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null),
     };
 }
@@ -15,6 +16,7 @@ public class MailboxTests
     [Theory]
     [InlineData("lock")]
     [InlineData("mpsc")]
+    [InlineData("bounded")]
     public void PopsInPushOrder(string kind)
     {
         var mailbox = Mailboxes.Create(kind);
@@ -34,6 +36,7 @@ public class MailboxTests
     [Theory]
     [InlineData("lock")]
     [InlineData("mpsc")]
+    [InlineData("bounded")]
     public void EmptyMailboxHasNothingToPop(string kind)
     {
         var mailbox = Mailboxes.Create(kind);
@@ -47,6 +50,7 @@ public class MailboxTests
     [Theory]
     [InlineData("lock")]
     [InlineData("mpsc")]
+    [InlineData("bounded")]
     public void ConcurrentProducersLoseNothingAndKeepTheirOrder(string kind)
     {
         const int producers = 4;
