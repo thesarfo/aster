@@ -66,14 +66,23 @@ cat > "$out/env.json" <<EOF
 }
 EOF
 
-# BenchmarkDotNet needs Release builds; it refuses to run Debug.
-# shellcheck disable=SC2086
-dotnet run -c Release --project bench/Aster.Benchmarks -- \
-  --filter "$FILTER" \
-  --launchCount "$LAUNCH_COUNT" --warmupCount "$WARMUP_COUNT" \
-  --iterationCount "$ITERATION_COUNT" --iterationTime "$ITERATION_TIME" \
-  ${ENV_VARS:+--envVars $ENV_VARS} \
-  --exporters json --artifacts "$out/bdn" | tee "$out/bdn.log"
+if [[ ${RUNNER:-bdn} == overload ]]; then
+  # The overload experiment runs in this process, so ENV_VARS (KEY:VALUE) become real env vars.
+  for kv in ${ENV_VARS:-}; do
+    export "${kv%%:*}=${kv#*:}"
+  done
+  # shellcheck disable=SC2086
+  dotnet run -c Release --project bench/Aster.Benchmarks -- overload out="$out" $OVERLOAD_ARGS | tee "$out/overload.log"
+else
+  # BenchmarkDotNet needs Release builds; it refuses to run Debug.
+  # shellcheck disable=SC2086
+  dotnet run -c Release --project bench/Aster.Benchmarks -- \
+    --filter "$FILTER" \
+    --launchCount "$LAUNCH_COUNT" --warmupCount "$WARMUP_COUNT" \
+    --iterationCount "$ITERATION_COUNT" --iterationTime "$ITERATION_TIME" \
+    ${ENV_VARS:+--envVars $ENV_VARS} \
+    --exporters json --artifacts "$out/bdn" | tee "$out/bdn.log"
+fi
 
 if $dirty; then
   echo "warning: working tree was dirty, so $commit does not fully describe this run" >&2
