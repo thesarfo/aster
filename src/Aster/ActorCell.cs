@@ -225,7 +225,7 @@ internal sealed class ActorCell
                 else
                 {
                     // The child stays suspended, holding its mailbox, until the delay is up.
-                    _ = Task.Delay(delay).ContinueWith(_ => child.Send(new Restart(reason)), TaskScheduler.Default);
+                    System.Timers.Schedule(delay, () => child.Send(new Restart(reason)));
                 }
 
                 break;
