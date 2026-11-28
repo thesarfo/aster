@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>Aster.Benchmarks.KvBenchmark-20261128-213553</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, macOS Tahoe 26.6 (25G72) [Darwin 25.6.0]
+Apple M5, 1 CPU, 10 logical and 10 physical cores
+.NET SDK 10.0.403
+  [Host]     : .NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+  Job-LPFAQU : .NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+</code></pre>
+<pre><code>EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0  IterationCount=10  IterationTime=1s  
+LaunchCount=3  WarmupCount=5  
+</code></pre>
+
+<table>
+<thead><tr><th>Method</th><th>Store</th><th>Load</th><th>Clients</th><th>Mean </th><th>Error</th><th>StdDev</th><th>Gen0</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>Run</td><td>KvStore</td><td>Uniform</td><td>4</td><td>873.82 ns</td><td>6.272 ns</td><td>8.995 ns</td><td>0.0880</td><td>0.0190</td><td>0.0020</td><td>732 B</td>
+</tr><tr><td>Run</td><td>KvStore</td><td>Uniform</td><td>256</td><td>713.00 ns</td><td>66.496 ns</td><td>95.367 ns</td><td>0.0883</td><td>0.0350</td><td>0.0017</td><td>732 B</td>
+</tr><tr><td>Run</td><td>KvStore</td><td>HotKeys</td><td>4</td><td>1,836.99 ns</td><td>51.415 ns</td><td>76.956 ns</td><td>0.0875</td><td>0.0025</td><td>-</td><td>732 B</td>
+</tr><tr><td>Run</td><td>KvStore</td><td>HotKeys</td><td>256</td><td>850.97 ns</td><td>27.683 ns</td><td>40.577 ns</td><td>0.0882</td><td>0.0300</td><td>-</td><td>732 B</td>
+</tr><tr><td>Run</td><td>ShardedMap</td><td>Uniform</td><td>4</td><td>40.23 ns</td><td>1.594 ns</td><td>2.234 ns</td><td>0.0048</td><td>0.0016</td><td>-</td><td>40 B</td>
+</tr><tr><td>Run</td><td>ShardedMap</td><td>Uniform</td><td>256</td><td>45.15 ns</td><td>0.354 ns</td><td>0.508 ns</td><td>0.0048</td><td>0.0024</td><td>-</td><td>40 B</td>
+</tr><tr><td>Run</td><td>ShardedMap</td><td>HotKeys</td><td>4</td><td>47.85 ns</td><td>0.706 ns</td><td>0.966 ns</td><td>0.0048</td><td>-</td><td>-</td><td>40 B</td>
+</tr><tr><td>Run</td><td>ShardedMap</td><td>HotKeys</td><td>256</td><td>76.34 ns</td><td>0.364 ns</td><td>0.534 ns</td><td>0.0048</td><td>0.0005</td><td>-</td><td>40 B</td>
+</tr></tbody></table>
+</body>
+</html>
