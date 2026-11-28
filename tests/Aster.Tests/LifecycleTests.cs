@@ -56,6 +56,44 @@ public class LifecycleTests
         await Within(Eventually(() => log.Count(e => e == "child:stop") == 3));
     }
 
+    // Each PostStop sleeps a little, so on 4 workers a parent that didn't wait would finish first.
+    [Fact]
+    public async Task AParentRunsPostStopOnlyAfterEveryChildHasStopped()
+    {
+        using var system = new ActorSystem(new ActorSystemOptions { WorkerCount = 4 });
+        var log = new ConcurrentQueue<string>();
+        var root = system.Spawn(() => new Tree("r", depth: 2, fanout: 3, log));
+        await Within(Eventually(() => log.Count(e => e.EndsWith(":start")) == Tree.Size(2, 3)));
+
+        root.Stop();
+
+        await Within(Eventually(() => log.Contains("r:stop")));
+        var stops = log.Where(e => e.EndsWith(":stop")).Select(e => e[..^":stop".Length]).ToList();
+        Assert.Equal(Tree.Size(2, 3), stops.Count);
+        foreach (var node in stops.Where(n => n != "r"))
+        {
+            var parent = node[..node.LastIndexOf('.')];
+            Assert.True(stops.IndexOf(node) < stops.IndexOf(parent), $"{parent} stopped before its child {node}");
+        }
+    }
+
+    [Fact]
+    public async Task WatcherOfAParentHearsOnlyAfterTheWholeTreeHasStopped()
+    {
+        using var system = new ActorSystem(new ActorSystemOptions { WorkerCount = 4 });
+        var log = new ConcurrentQueue<string>();
+        var root = system.Spawn(() => new Tree("r", depth: 2, fanout: 3, log));
+        await Within(Eventually(() => log.Count(e => e.EndsWith(":start")) == Tree.Size(2, 3)));
+        var watcher = new Watcher();
+        system.Spawn(() => watcher).Tell(new WatchThis(root));
+        await Within(Eventually(() => watcher.Watching));
+
+        root.Stop();
+
+        await Within(watcher.Terminated.Task);
+        Assert.Equal(Tree.Size(2, 3), log.Count(e => e.EndsWith(":stop")));
+    }
+
     [Fact]
     public async Task WatcherIsToldWhenTheWatchedActorStops()
     {
@@ -128,6 +166,32 @@ public class LifecycleTests
             {
                 SpawnChild(childFactory);
             }
+        }
+    }
+
+    // Spawns `fanout` children per level, `depth` levels down. Names are paths like "r.0.2".
+    private sealed class Tree(string name, int depth, int fanout, ConcurrentQueue<string> log) : Actor
+    {
+        public static int Size(int depth, int fanout) => depth == 0 ? 1 : 1 + fanout * Size(depth - 1, fanout);
+
+        protected override void PreStart()
+        {
+            log.Enqueue($"{name}:start");
+            for (var i = 0; depth > 0 && i < fanout; i++)
+            {
+                var childName = $"{name}.{i}";
+                SpawnChild(() => new Tree(childName, depth - 1, fanout, log));
+            }
+        }
+
+        protected override void PostStop()
+        {
+            Thread.Sleep(5);
+            log.Enqueue($"{name}:stop");
+        }
+
+        protected override void Receive(object message)
+        {
         }
     }
 

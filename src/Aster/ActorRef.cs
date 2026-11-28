@@ -36,8 +36,9 @@ public sealed class ActorRef
     }
 
     /// <summary>
-    /// Asks the actor to stop. It finishes the message it's on, stops its children, runs
-    /// PostStop and notifies its watchers. Anything still in its mailbox becomes a dead letter.
+    /// Asks the actor to stop. It finishes the message it's on, stops its children and waits for
+    /// them, then runs PostStop and notifies its watchers. Anything still in its mailbox becomes a
+    /// dead letter.
     /// </summary>
     public void Stop() => Cell.Stop();
 

@@ -39,6 +39,9 @@ internal sealed class ActorCell
         // Threw and is waiting for its parent's directive. Takes system messages, not user ones.
         Suspended,
 
+        // Told its children to stop and is waiting for each to report back before its own PostStop.
+        Stopping,
+
         Stopped,
     }
 
@@ -131,7 +134,7 @@ internal sealed class ActorCell
             }
         }
 
-        if (_state == State.Stopped)
+        if (_state is State.Stopping or State.Stopped)
         {
             DrainToDeadLetters();
         }
@@ -161,7 +164,7 @@ internal sealed class ActorCell
             case Resume when _state == State.Suspended:
                 _state = State.Running;
                 break;
-            case Restart restart when _state != State.Stopped:
+            case Restart restart when _state is State.Running or State.Suspended:
                 DoRestart(restart.Reason);
                 break;
             case Terminate:
@@ -173,12 +176,17 @@ internal sealed class ActorCell
             case Watch watch:
                 _watchers.Add(watch.Watcher);
                 break;
-            case Failed failed when _children.Contains(failed.Child):
+            case Failed failed when _state is not (State.Stopping or State.Stopped) && _children.Contains(failed.Child):
                 Supervise(failed.Child, failed.Reason);
                 break;
             case ChildTerminated terminated:
                 _children.Remove(terminated.Child);
                 _restartTimes.Remove(terminated.Child);
+                if (_state == State.Stopping && _children.Count == 0)
+                {
+                    FinishStop();
+                }
+
                 break;
         }
     }
@@ -248,17 +256,32 @@ internal sealed class ActorCell
 
     private void DoStop()
     {
-        if (_state == State.Stopped)
+        if (_state is State.Stopping or State.Stopped)
         {
             return;
         }
 
-        _state = State.Stopped;
         Volatile.Write(ref _terminated, 1);
+        DrainToDeadLetters();
+        if (_children.Count == 0)
+        {
+            FinishStop();
+            return;
+        }
 
-        // Children are told to stop but not waited for, so this actor's PostStop can run before
-        // theirs. Waiting would need a "stopping" state that holds until every child reports back.
-        StopChildren();
+        // Children stay in the list until their ChildTerminated arrives; the last one finishes
+        // the stop. A child that had already stopped still sends exactly one, so none is missed.
+        _state = State.Stopping;
+        foreach (var child in _children)
+        {
+            child.Stop();
+        }
+    }
+
+    private void FinishStop()
+    {
+        _state = State.Stopped;
+        _restartTimes.Clear();
         Guard(_actor.InvokePostStop, onFailure: _onError);
 
         foreach (var watcher in _watchers)
