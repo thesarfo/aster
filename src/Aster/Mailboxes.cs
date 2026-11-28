@@ -13,7 +13,6 @@ public interface IMailbox
     bool HasMessages { get; }
 }
 
-/// <summary>The baseline mailbox: a queue behind a lock.</summary>
 public sealed class LockMailbox : IMailbox
 {
     private readonly Queue<object> _queue = new();

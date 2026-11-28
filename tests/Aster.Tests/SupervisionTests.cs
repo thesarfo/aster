@@ -103,7 +103,7 @@ public class SupervisionTests
         await Within(supervisor.ChildTerminated.Task);
         var starts = stats.StartTimes.ToArray();
         Assert.Equal(4, starts.Length);
-        // Waits of 40, 80 and 160 ms between instances. Timers can fire a little early, so allow 10 ms.
+        // Waits of 40, 80 and 160 ms between instances.
         for (var i = 1; i < starts.Length; i++)
         {
             var gap = Stopwatch.GetElapsedTime(starts[i - 1], starts[i]).TotalMilliseconds;
@@ -161,7 +161,6 @@ public class SupervisionTests
         }
     }
 
-    // Throws on "boom", counts everything else.
     private sealed class Child(ChildStats stats) : Actor
     {
         private int _count;

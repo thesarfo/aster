@@ -2,7 +2,6 @@ namespace Aster;
 
 public sealed class ActorSystemOptions
 {
-    /// <summary>Worker threads sharing one run queue.</summary>
     public int WorkerCount { get; init; } = 1;
 
     /// <summary>Messages an actor may process per turn before it goes to the back of the run queue.</summary>
@@ -15,14 +14,12 @@ public sealed class ActorSystemOptions
     /// </summary>
     public Action<Exception> OnError { get; init; } = e => Console.Error.WriteLine($"aster: actor failed: {e}");
 
-    /// <summary>Creates the mailbox for each new actor.</summary>
     public Func<IMailbox> MailboxFactory { get; init; } = () => new LockMailbox();
 
     /// <summary>Resolution of the timer wheel. Timers fire no earlier than asked, and usually within a tick or two after.</summary>
     public TimeSpan TimerTick { get; init; } = TimeSpan.FromMilliseconds(1);
 }
 
-/// <summary>Owns the worker threads and every actor spawned on them.</summary>
 public sealed class ActorSystem : IDisposable
 {
     private readonly ActorSystemOptions _options;
@@ -36,7 +33,6 @@ public sealed class ActorSystem : IDisposable
         Timers = new TimerWheel(_options.TimerTick, _options.OnError);
     }
 
-    /// <summary>Messages sent to actors that had already stopped.</summary>
     public long DeadLetters => Interlocked.Read(ref _deadLetters);
 
     /// <summary>Spawns a top-level actor. The factory is called again on every restart.</summary>
@@ -49,7 +45,6 @@ public sealed class ActorSystem : IDisposable
 
     internal TimerWheel Timers { get; }
 
-    /// <summary>Sends <paramref name="message"/> to <paramref name="target"/> once, after <paramref name="delay"/>.</summary>
     public Cancellable ScheduleOnce(TimeSpan delay, ActorRef target, object message) =>
         Timers.Schedule(delay, () => target.Tell(message));
 

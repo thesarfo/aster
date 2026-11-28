@@ -12,16 +12,12 @@ public abstract class Actor
 {
     private ActorCell _cell = null!;
 
-    /// <summary>A reference to this actor, for passing to others as a reply address.</summary>
     protected ActorRef Self => _cell.Self;
 
-    /// <summary>The actor that spawned this one, or null for a top-level actor.</summary>
     protected ActorRef? Parent => _cell.Parent?.Self;
 
-    /// <summary>The system this actor runs in.</summary>
     protected ActorSystem System => _cell.System;
 
-    /// <summary>How this actor handles its children's failures. Override to change it.</summary>
     protected virtual SupervisorStrategy SupervisorStrategy => SupervisorStrategy.Default;
 
     protected abstract void Receive(object message);

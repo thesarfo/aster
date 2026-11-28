@@ -96,7 +96,6 @@ public class LifecycleTests
         }
     }
 
-    // Records lifecycle events and messages, prefixed with its name if it has one.
     private sealed class Logger(
         ConcurrentQueue<string> log, TaskCompletionSource? done = null, int expected = 0, string? name = null) : Actor
     {
