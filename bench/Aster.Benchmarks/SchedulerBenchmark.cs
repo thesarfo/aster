@@ -11,6 +11,8 @@ namespace Aster.Benchmarks;
 // Every message starts on the parent's worker, and one child in 16 does 16 times the work of the
 // rest. Reported per child message.
 //
+// FanOutLight: the same, with a tenth of the work per child, so scheduling cost is a bigger share.
+//
 // Workers and throughput come from ASTER_WORKERS and ASTER_THROUGHPUT. Unset means 4 workers and
 // throughput 1.
 [MemoryDiagnoser]
@@ -24,6 +26,7 @@ public class SchedulerBenchmark
     private const int Rounds = 20;
     private const int LightSpins = 100;
     private const int HeavySpins = LightSpins * 16;
+    private const int SpinDivisorForLight = 10;
 
     [Params(SchedulerKind.SharedQueue, SchedulerKind.WorkStealing)]
     public SchedulerKind Scheduler { get; set; }
@@ -55,12 +58,17 @@ public class SchedulerBenchmark
     }
 
     [GlobalSetup(Target = nameof(FanOut))]
-    public void SetupFanOut()
+    public void SetupFanOut() => SetupFanOut(spinDivisor: 1);
+
+    [GlobalSetup(Target = nameof(FanOutLight))]
+    public void SetupFanOutLight() => SetupFanOut(SpinDivisorForLight);
+
+    private void SetupFanOut(int spinDivisor)
     {
         _system = NewSystem();
         _done = new CountdownEvent(Children * Rounds);
         var children = Enumerable.Range(0, Children)
-            .Select(i => _system.Spawn(() => new Worker(i % 16 == 0 ? HeavySpins : LightSpins, _done)))
+            .Select(i => _system.Spawn(() => new Worker((i % 16 == 0 ? HeavySpins : LightSpins) / spinDivisor, _done)))
             .ToArray();
         _parent = _system.Spawn(() => new Parent(children));
     }
@@ -87,6 +95,9 @@ public class SchedulerBenchmark
         _parent.Tell(new Round(Rounds));
         _done.Wait();
     }
+
+    [Benchmark(OperationsPerInvoke = Children * Rounds)]
+    public void FanOutLight() => FanOut();
 
     private ActorSystem NewSystem() => new(new ActorSystemOptions
     {

@@ -5,8 +5,8 @@ namespace Aster.Benchmarks;
 // Tokens hop around a ring of N actors on several workers. The ring visits actors in a shuffled
 // order, so as N grows the next actor is less and less likely to be in cache. Reported per hop.
 //
-// Workers and throughput come from ASTER_WORKERS and ASTER_THROUGHPUT, so a run config can change
-// them. Unset means 4 workers and throughput 1.
+// Workers, throughput and scheduler come from ASTER_WORKERS, ASTER_THROUGHPUT and ASTER_SCHEDULER,
+// so a run config can change them. Unset means 4 workers, throughput 1 and the shared queue.
 [MemoryDiagnoser]
 public class ActorCountBenchmark
 {
@@ -29,6 +29,9 @@ public class ActorCountBenchmark
         {
             WorkerCount = EnvInt("ASTER_WORKERS", 4),
             Throughput = EnvInt("ASTER_THROUGHPUT", 1),
+            Scheduler = Enum.TryParse<SchedulerKind>(Environment.GetEnvironmentVariable("ASTER_SCHEDULER"), out var kind)
+                ? kind
+                : SchedulerKind.SharedQueue,
         });
 
         _nodes = new Node[Actors];
