@@ -85,6 +85,18 @@ internal sealed class WriteAheadLog : IDisposable
 
     public long Flushes => Volatile.Read(ref _flushes);
 
+    /// <summary>Size of the log, including anything appended but not yet flushed.</summary>
+    public long Length => _file.Length;
+
+    /// <summary>Empties the log. Only safe once a snapshot holds everything it recorded.</summary>
+    public void Reset()
+    {
+        _file.Flush();
+        _file.SetLength(0);
+        _file.Seek(0, SeekOrigin.Begin);
+        _file.Flush(flushToDisk: _syncToDisk);
+    }
+
     /// <summary>Pushes everything appended so far to the OS, and to the disk if asked to sync.</summary>
     public void Flush()
     {
@@ -180,16 +192,21 @@ internal static class Crc32
 {
     private static readonly uint[] Table = BuildTable();
 
-    public static uint Compute(ReadOnlySpan<byte> bytes)
+    public const uint Initial = 0xFFFFFFFFu;
+
+    public static uint Compute(ReadOnlySpan<byte> bytes) => Finish(Update(Initial, bytes));
+
+    public static uint Update(uint crc, ReadOnlySpan<byte> bytes)
     {
-        var crc = 0xFFFFFFFFu;
         foreach (var b in bytes)
         {
             crc = Table[(crc ^ b) & 0xFF] ^ (crc >> 8);
         }
 
-        return ~crc;
+        return crc;
     }
+
+    public static uint Finish(uint crc) => ~crc;
 
     private static uint[] BuildTable()
     {

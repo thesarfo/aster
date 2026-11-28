@@ -18,6 +18,12 @@ public sealed class KvStoreOptions
     /// process crash loses nothing acknowledged, but a power cut can.
     /// </summary>
     public bool SyncToDisk { get; init; } = true;
+
+    /// <summary>
+    /// A partition snapshots its data and empties its log once the log grows past this. Null
+    /// means only when <see cref="KvStore.SnapshotAsync"/> asks.
+    /// </summary>
+    public long? SnapshotAfterBytes { get; init; } = 64 * 1024 * 1024;
 }
 
 /// <summary>
@@ -32,7 +38,8 @@ public sealed class KvStoreOptions
 /// </para>
 /// <para>
 /// With <see cref="KvStoreOptions.Directory"/> set, a put or delete completes only after it is in
-/// the partition's log and flushed, and opening the store replays the logs.
+/// the partition's log and flushed. Opening the store loads each partition's snapshot, if it has
+/// one, and replays its log on top.
 /// </para>
 /// </remarks>
 public sealed class KvStore : IDisposable, IAsyncDisposable
@@ -65,6 +72,7 @@ public sealed class KvStore : IDisposable, IAsyncDisposable
                 datas[i] = new Dictionary<string, byte[]>(StringComparer.Ordinal);
                 if (options.Directory is { } d)
                 {
+                    Snapshot.Load(SnapshotPath(d, i), datas[i]);
                     logs[i] = WriteAheadLog.Open(Path.Combine(d, $"partition-{i}.log"), datas[i], options.SyncToDisk);
                     DiscardedBytes += logs[i]!.DiscardedBytes;
                 }
@@ -85,7 +93,8 @@ public sealed class KvStore : IDisposable, IAsyncDisposable
         for (var i = 0; i < options.Partitions; i++)
         {
             var (data, log) = (datas[i], logs[i]);
-            _partitions[i] = system.Spawn(() => new Partition(data, log));
+            var snapshotPath = options.Directory is { } d ? SnapshotPath(d, i) : null;
+            _partitions[i] = system.Spawn(() => new Partition(data, log, snapshotPath, options.SnapshotAfterBytes));
         }
     }
 
@@ -109,6 +118,10 @@ public sealed class KvStore : IDisposable, IAsyncDisposable
         PartitionFor(key).Ask<bool>(reply => new Partition.Delete(key, reply), _timeout);
 
     internal long LogFlushes => _logs.Sum(log => log?.Flushes ?? 0);
+
+    /// <summary>Snapshots every partition and empties its log. Does nothing without a directory.</summary>
+    public Task SnapshotAsync() =>
+        Task.WhenAll(_partitions.Select(p => p.Ask<Partition.Ack>(reply => new Partition.TakeSnapshot(reply), _timeout)));
 
     /// <summary>Flushes and closes every partition's log, then stops the partitions.</summary>
     public async ValueTask DisposeAsync()
@@ -137,6 +150,8 @@ public sealed class KvStore : IDisposable, IAsyncDisposable
 
         return hash;
     }
+
+    private static string SnapshotPath(string dir, int partition) => Path.Combine(dir, $"partition-{partition}.snap");
 
     private static void CheckPartitionCount(string dir, int partitions)
     {
