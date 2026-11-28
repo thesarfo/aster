@@ -1,0 +1,1975 @@
+// Validating benchmarks:
+// ***** BenchmarkRunner: Start   *****
+// ***** Found 8 benchmark(s) in total *****
+// ***** Building 1 exe(s) in Parallel: Start   *****
+// start dotnet  restore --nodeReuse:false /p:UseSharedCompilation=false /p:Deterministic=true /p:Optimize=true /p:ArtifactsPath="/Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/" /p:OutDir="/Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0/" /p:OutputPath="/Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0/" /p:PublishDir="/Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/publish/" in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1
+// command took 0.66 sec and exited with 0
+// start dotnet  build -c Release --no-restore --nodeReuse:false /p:UseSharedCompilation=false /p:Deterministic=true /p:Optimize=true /p:ArtifactsPath="/Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/" /p:OutDir="/Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0/" /p:OutputPath="/Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0/" /p:PublishDir="/Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/publish/" --output "/Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0/" in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1
+// command took 2.97 sec and exited with 0
+// ***** Done, took 00:00:03 (3.66 sec)   *****
+// Found 8 benchmarks:
+//   KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=KvStore, Load=Uniform, Clients=4]
+//   KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=KvStore, Load=Uniform, Clients=256]
+//   KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=KvStore, Load=HotKeys, Clients=4]
+//   KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=KvStore, Load=HotKeys, Clients=256]
+//   KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=ShardedMap, Load=Uniform, Clients=4]
+//   KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=ShardedMap, Load=Uniform, Clients=256]
+//   KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=ShardedMap, Load=HotKeys, Clients=4]
+//   KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=ShardedMap, Load=HotKeys, Clients=256]
+
+// **************************
+// Benchmark: KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=KvStore, Load=Uniform, Clients=4]
+// *** Execute ***
+// Launch: 1 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"KvStore\", Load: Uniform, Clients: 4)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 0 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 52834.00 ns, 0.5283 ns/op
+WorkloadJitting  1: 100000 op, 98199292.00 ns, 981.9929 ns/op
+
+WorkloadPilot    1: 400000 op, 418281459.00 ns, 1.0457 us/op
+WorkloadPilot    2: 1000000 op, 893826625.00 ns, 893.8266 ns/op
+
+WorkloadWarmup   1: 1000000 op, 861100125.00 ns, 861.1001 ns/op
+WorkloadWarmup   2: 1000000 op, 877425167.00 ns, 877.4252 ns/op
+WorkloadWarmup   3: 1000000 op, 862898500.00 ns, 862.8985 ns/op
+WorkloadWarmup   4: 1000000 op, 867309584.00 ns, 867.3096 ns/op
+WorkloadWarmup   5: 1000000 op, 867174333.00 ns, 867.1743 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 1000000 op, 881876333.00 ns, 881.8763 ns/op
+WorkloadActual   2: 1000000 op, 867526500.00 ns, 867.5265 ns/op
+WorkloadActual   3: 1000000 op, 860322250.00 ns, 860.3223 ns/op
+WorkloadActual   4: 1000000 op, 874648709.00 ns, 874.6487 ns/op
+WorkloadActual   5: 1000000 op, 870737542.00 ns, 870.7375 ns/op
+WorkloadActual   6: 1000000 op, 930031500.00 ns, 930.0315 ns/op
+WorkloadActual   7: 1000000 op, 873916292.00 ns, 873.9163 ns/op
+WorkloadActual   8: 1000000 op, 871375666.00 ns, 871.3757 ns/op
+WorkloadActual   9: 1000000 op, 881755458.00 ns, 881.7555 ns/op
+WorkloadActual  10: 1000000 op, 878938875.00 ns, 878.9389 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 1000000 op, 881876333.00 ns, 881.8763 ns/op
+WorkloadResult   2: 1000000 op, 867526500.00 ns, 867.5265 ns/op
+WorkloadResult   3: 1000000 op, 860322250.00 ns, 860.3223 ns/op
+WorkloadResult   4: 1000000 op, 874648709.00 ns, 874.6487 ns/op
+WorkloadResult   5: 1000000 op, 870737542.00 ns, 870.7375 ns/op
+WorkloadResult   6: 1000000 op, 873916292.00 ns, 873.9163 ns/op
+WorkloadResult   7: 1000000 op, 871375666.00 ns, 871.3757 ns/op
+WorkloadResult   8: 1000000 op, 881755458.00 ns, 881.7555 ns/op
+WorkloadResult   9: 1000000 op, 878938875.00 ns, 878.9389 ns/op
+// GC:  88 19 2 731876736 1000000
+// Threading:  999626 48205 1000000
+
+// AfterAll
+// Benchmark Process 19983 has exited with code 0.
+// Launch: 2 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"KvStore\", Load: Uniform, Clients: 4)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 0 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 60167.00 ns, 0.6017 ns/op
+WorkloadJitting  1: 100000 op, 96784000.00 ns, 967.8400 ns/op
+
+WorkloadPilot    1: 400000 op, 394281708.00 ns, 985.7043 ns/op
+WorkloadPilot    2: 1000000 op, 868288333.00 ns, 868.2883 ns/op
+WorkloadPilot    3: 1200000 op, 1036727625.00 ns, 863.9397 ns/op
+
+WorkloadWarmup   1: 1200000 op, 1031782042.00 ns, 859.8184 ns/op
+WorkloadWarmup   2: 1200000 op, 1079942125.00 ns, 899.9518 ns/op
+WorkloadWarmup   3: 1200000 op, 1039328666.00 ns, 866.1072 ns/op
+WorkloadWarmup   4: 1200000 op, 1042098958.00 ns, 868.4158 ns/op
+WorkloadWarmup   5: 1200000 op, 1038214958.00 ns, 865.1791 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 1200000 op, 1064791209.00 ns, 887.3260 ns/op
+WorkloadActual   2: 1200000 op, 1046909625.00 ns, 872.4247 ns/op
+WorkloadActual   3: 1200000 op, 1037811000.00 ns, 864.8425 ns/op
+WorkloadActual   4: 1200000 op, 1029046625.00 ns, 857.5389 ns/op
+WorkloadActual   5: 1200000 op, 1067985250.00 ns, 889.9877 ns/op
+WorkloadActual   6: 1200000 op, 1035647042.00 ns, 863.0392 ns/op
+WorkloadActual   7: 1200000 op, 1052256750.00 ns, 876.8806 ns/op
+WorkloadActual   8: 1200000 op, 1070322083.00 ns, 891.9351 ns/op
+WorkloadActual   9: 1200000 op, 1033449375.00 ns, 861.2078 ns/op
+WorkloadActual  10: 1200000 op, 1032459583.00 ns, 860.3830 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 1200000 op, 1064791209.00 ns, 887.3260 ns/op
+WorkloadResult   2: 1200000 op, 1046909625.00 ns, 872.4247 ns/op
+WorkloadResult   3: 1200000 op, 1037811000.00 ns, 864.8425 ns/op
+WorkloadResult   4: 1200000 op, 1029046625.00 ns, 857.5389 ns/op
+WorkloadResult   5: 1200000 op, 1067985250.00 ns, 889.9877 ns/op
+WorkloadResult   6: 1200000 op, 1035647042.00 ns, 863.0392 ns/op
+WorkloadResult   7: 1200000 op, 1052256750.00 ns, 876.8806 ns/op
+WorkloadResult   8: 1200000 op, 1070322083.00 ns, 891.9351 ns/op
+WorkloadResult   9: 1200000 op, 1033449375.00 ns, 861.2078 ns/op
+WorkloadResult  10: 1200000 op, 1032459583.00 ns, 860.3830 ns/op
+// GC:  106 23 2 878287024 1200000
+// Threading:  1199671 61203 1200000
+
+// AfterAll
+// Benchmark Process 20024 has exited with code 0.
+// Launch: 3 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"KvStore\", Load: Uniform, Clients: 4)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 0 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 64542.00 ns, 0.6454 ns/op
+WorkloadJitting  1: 100000 op, 100192500.00 ns, 1.0019 us/op
+
+WorkloadPilot    1: 400000 op, 409980417.00 ns, 1.0250 us/op
+WorkloadPilot    2: 1000000 op, 897239750.00 ns, 897.2398 ns/op
+
+WorkloadWarmup   1: 1000000 op, 870091417.00 ns, 870.0914 ns/op
+WorkloadWarmup   2: 1000000 op, 872652750.00 ns, 872.6528 ns/op
+WorkloadWarmup   3: 1000000 op, 860129375.00 ns, 860.1294 ns/op
+WorkloadWarmup   4: 1000000 op, 853387291.00 ns, 853.3873 ns/op
+WorkloadWarmup   5: 1000000 op, 877242042.00 ns, 877.2420 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 1000000 op, 870117458.00 ns, 870.1175 ns/op
+WorkloadActual   2: 1000000 op, 868858083.00 ns, 868.8581 ns/op
+WorkloadActual   3: 1000000 op, 878544708.00 ns, 878.5447 ns/op
+WorkloadActual   4: 1000000 op, 875143459.00 ns, 875.1435 ns/op
+WorkloadActual   5: 1000000 op, 871898250.00 ns, 871.8983 ns/op
+WorkloadActual   6: 1000000 op, 910682041.00 ns, 910.6820 ns/op
+WorkloadActual   7: 1000000 op, 879594584.00 ns, 879.5946 ns/op
+WorkloadActual   8: 1000000 op, 883624041.00 ns, 883.6240 ns/op
+WorkloadActual   9: 1000000 op, 876455333.00 ns, 876.4553 ns/op
+WorkloadActual  10: 1000000 op, 876083125.00 ns, 876.0831 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 1000000 op, 870117458.00 ns, 870.1175 ns/op
+WorkloadResult   2: 1000000 op, 868858083.00 ns, 868.8581 ns/op
+WorkloadResult   3: 1000000 op, 878544708.00 ns, 878.5447 ns/op
+WorkloadResult   4: 1000000 op, 875143459.00 ns, 875.1435 ns/op
+WorkloadResult   5: 1000000 op, 871898250.00 ns, 871.8983 ns/op
+WorkloadResult   6: 1000000 op, 879594584.00 ns, 879.5946 ns/op
+WorkloadResult   7: 1000000 op, 883624041.00 ns, 883.6240 ns/op
+WorkloadResult   8: 1000000 op, 876455333.00 ns, 876.4553 ns/op
+WorkloadResult   9: 1000000 op, 876083125.00 ns, 876.0831 ns/op
+// GC:  88 19 2 731905848 1000000
+// Threading:  999750 49744 1000000
+
+// AfterAll
+// Benchmark Process 20117 has exited with code 0.
+
+Mean = 873.821 ns, StdErr = 1.700 ns (0.19%), N = 28, StdDev = 8.995 ns
+Min = 857.539 ns, Q1 = 868.525 ns, Median = 874.283 ns, Q3 = 879.103 ns, Max = 891.935 ns
+IQR = 10.578 ns, LowerFence = 852.659 ns, UpperFence = 894.969 ns
+ConfidenceInterval = [867.549 ns; 880.093 ns] (CI 99.9%), Margin = 6.272 ns (0.72% of Mean)
+Skewness = 0.07, Kurtosis = 2.25, MValue = 2
+
+// ** Remained 7 (87.5%) benchmark(s) to run. Estimated finish 2026-11-28 21:42 (0h 5m from now) **
+// **************************
+// Benchmark: KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=KvStore, Load=Uniform, Clients=256]
+// *** Execute ***
+// Launch: 1 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"KvStore\", Load: Uniform, Clients: 256)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 1 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 61125.00 ns, 0.6113 ns/op
+WorkloadJitting  1: 100000 op, 63617792.00 ns, 636.1779 ns/op
+
+OverheadJitting  2: 1600000 op, 121291.00 ns, 0.0758 ns/op
+WorkloadJitting  2: 1600000 op, 977602333.00 ns, 611.0015 ns/op
+
+WorkloadPilot    1: 1600000 op, 868004125.00 ns, 542.5026 ns/op
+WorkloadPilot    2: 3200000 op, 1741419375.00 ns, 544.1936 ns/op
+
+OverheadWarmup   1: 3200000 op, 1291.00 ns, 0.0004 ns/op
+OverheadWarmup   2: 3200000 op, 292.00 ns, 0.0001 ns/op
+OverheadWarmup   3: 3200000 op, 250.00 ns, 0.0001 ns/op
+OverheadWarmup   4: 3200000 op, 125.00 ns, 0.0000 ns/op
+OverheadWarmup   5: 3200000 op, 167.00 ns, 0.0001 ns/op
+OverheadWarmup   6: 3200000 op, 375.00 ns, 0.0001 ns/op
+OverheadWarmup   7: 3200000 op, 125.00 ns, 0.0000 ns/op
+OverheadWarmup   8: 3200000 op, 83.00 ns, 0.0000 ns/op
+OverheadWarmup   9: 3200000 op, 125.00 ns, 0.0000 ns/op
+OverheadWarmup  10: 3200000 op, 334.00 ns, 0.0001 ns/op
+
+OverheadActual   1: 3200000 op, 125.00 ns, 0.0000 ns/op
+OverheadActual   2: 3200000 op, 125.00 ns, 0.0000 ns/op
+OverheadActual   3: 3200000 op, 208.00 ns, 0.0001 ns/op
+OverheadActual   4: 3200000 op, 42.00 ns, 0.0000 ns/op
+OverheadActual   5: 3200000 op, 166.00 ns, 0.0001 ns/op
+OverheadActual   6: 3200000 op, 292.00 ns, 0.0001 ns/op
+OverheadActual   7: 3200000 op, 83.00 ns, 0.0000 ns/op
+OverheadActual   8: 3200000 op, 125.00 ns, 0.0000 ns/op
+OverheadActual   9: 3200000 op, 125.00 ns, 0.0000 ns/op
+OverheadActual  10: 3200000 op, 125.00 ns, 0.0000 ns/op
+OverheadActual  11: 3200000 op, 125.00 ns, 0.0000 ns/op
+OverheadActual  12: 3200000 op, 166.00 ns, 0.0001 ns/op
+OverheadActual  13: 3200000 op, 125.00 ns, 0.0000 ns/op
+OverheadActual  14: 3200000 op, 83.00 ns, 0.0000 ns/op
+OverheadActual  15: 3200000 op, 83.00 ns, 0.0000 ns/op
+OverheadActual  16: 3200000 op, 208.00 ns, 0.0001 ns/op
+OverheadActual  17: 3200000 op, 125.00 ns, 0.0000 ns/op
+OverheadActual  18: 3200000 op, 42.00 ns, 0.0000 ns/op
+OverheadActual  19: 3200000 op, 41.00 ns, 0.0000 ns/op
+OverheadActual  20: 3200000 op, 42.00 ns, 0.0000 ns/op
+
+WorkloadWarmup   1: 3200000 op, 1741870625.00 ns, 544.3346 ns/op
+WorkloadWarmup   2: 3200000 op, 1773989084.00 ns, 554.3716 ns/op
+WorkloadWarmup   3: 3200000 op, 1803270667.00 ns, 563.5221 ns/op
+WorkloadWarmup   4: 3200000 op, 1794272250.00 ns, 560.7101 ns/op
+WorkloadWarmup   5: 3200000 op, 1795910750.00 ns, 561.2221 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 3200000 op, 1809604125.00 ns, 565.5013 ns/op
+WorkloadActual   2: 3200000 op, 1831900375.00 ns, 572.4689 ns/op
+WorkloadActual   3: 3200000 op, 1846513041.00 ns, 577.0353 ns/op
+WorkloadActual   4: 3200000 op, 1970382250.00 ns, 615.7445 ns/op
+WorkloadActual   5: 3200000 op, 1952150166.00 ns, 610.0469 ns/op
+WorkloadActual   6: 3200000 op, 1920913750.00 ns, 600.2855 ns/op
+WorkloadActual   7: 3200000 op, 1978944042.00 ns, 618.4200 ns/op
+WorkloadActual   8: 3200000 op, 2041499417.00 ns, 637.9686 ns/op
+WorkloadActual   9: 3200000 op, 2073005542.00 ns, 647.8142 ns/op
+WorkloadActual  10: 3200000 op, 2057437083.00 ns, 642.9491 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 3200000 op, 1809604000.00 ns, 565.5013 ns/op
+WorkloadResult   2: 3200000 op, 1831900250.00 ns, 572.4688 ns/op
+WorkloadResult   3: 3200000 op, 1846512916.00 ns, 577.0353 ns/op
+WorkloadResult   4: 3200000 op, 1970382125.00 ns, 615.7444 ns/op
+WorkloadResult   5: 3200000 op, 1952150041.00 ns, 610.0469 ns/op
+WorkloadResult   6: 3200000 op, 1920913625.00 ns, 600.2855 ns/op
+WorkloadResult   7: 3200000 op, 1978943917.00 ns, 618.4200 ns/op
+WorkloadResult   8: 3200000 op, 2041499292.00 ns, 637.9685 ns/op
+WorkloadResult   9: 3200000 op, 2073005417.00 ns, 647.8142 ns/op
+WorkloadResult  10: 3200000 op, 2057436958.00 ns, 642.9490 ns/op
+// GC:  282 87 6 2341499784 3200000
+// Threading:  3201462 7818 3200000
+
+// AfterAll
+// Benchmark Process 20165 has exited with code 0.
+// Launch: 2 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"KvStore\", Load: Uniform, Clients: 256)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 1 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 64583.00 ns, 0.6458 ns/op
+WorkloadJitting  1: 100000 op, 66228583.00 ns, 662.2858 ns/op
+
+OverheadJitting  2: 1600000 op, 141458.00 ns, 0.0884 ns/op
+WorkloadJitting  2: 1600000 op, 1223764084.00 ns, 764.8526 ns/op
+
+WorkloadPilot    1: 1600000 op, 1112535542.00 ns, 695.3347 ns/op
+
+OverheadWarmup   1: 1600000 op, 708.00 ns, 0.0004 ns/op
+OverheadWarmup   2: 1600000 op, 708.00 ns, 0.0004 ns/op
+OverheadWarmup   3: 1600000 op, 125.00 ns, 0.0001 ns/op
+OverheadWarmup   4: 1600000 op, 125.00 ns, 0.0001 ns/op
+OverheadWarmup   5: 1600000 op, 42.00 ns, 0.0000 ns/op
+
+OverheadActual   1: 1600000 op, 84.00 ns, 0.0001 ns/op
+OverheadActual   2: 1600000 op, 42.00 ns, 0.0000 ns/op
+OverheadActual   3: 1600000 op, 41.00 ns, 0.0000 ns/op
+OverheadActual   4: 1600000 op, 125.00 ns, 0.0001 ns/op
+OverheadActual   5: 1600000 op, 84.00 ns, 0.0001 ns/op
+OverheadActual   6: 1600000 op, 458.00 ns, 0.0003 ns/op
+OverheadActual   7: 1600000 op, 208.00 ns, 0.0001 ns/op
+OverheadActual   8: 1600000 op, 83.00 ns, 0.0001 ns/op
+OverheadActual   9: 1600000 op, 42.00 ns, 0.0000 ns/op
+OverheadActual  10: 1600000 op, 375.00 ns, 0.0002 ns/op
+OverheadActual  11: 1600000 op, 125.00 ns, 0.0001 ns/op
+OverheadActual  12: 1600000 op, 0.00 ns, 0.0000 ns/op
+OverheadActual  13: 1600000 op, 83.00 ns, 0.0001 ns/op
+OverheadActual  14: 1600000 op, 42.00 ns, 0.0000 ns/op
+OverheadActual  15: 1600000 op, 84.00 ns, 0.0001 ns/op
+OverheadActual  16: 1600000 op, 83.00 ns, 0.0001 ns/op
+OverheadActual  17: 1600000 op, 42.00 ns, 0.0000 ns/op
+OverheadActual  18: 1600000 op, 125.00 ns, 0.0001 ns/op
+OverheadActual  19: 1600000 op, 0.00 ns, 0.0000 ns/op
+OverheadActual  20: 1600000 op, 42.00 ns, 0.0000 ns/op
+
+WorkloadWarmup   1: 1600000 op, 1049403917.00 ns, 655.8774 ns/op
+WorkloadWarmup   2: 1600000 op, 1068240750.00 ns, 667.6505 ns/op
+WorkloadWarmup   3: 1600000 op, 1066431500.00 ns, 666.5197 ns/op
+WorkloadWarmup   4: 1600000 op, 1079652000.00 ns, 674.7825 ns/op
+WorkloadWarmup   5: 1600000 op, 1115689125.00 ns, 697.3057 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 1600000 op, 1106679459.00 ns, 691.6747 ns/op
+WorkloadActual   2: 1600000 op, 1136564583.00 ns, 710.3529 ns/op
+WorkloadActual   3: 1600000 op, 1128827834.00 ns, 705.5174 ns/op
+WorkloadActual   4: 1600000 op, 1124913459.00 ns, 703.0709 ns/op
+WorkloadActual   5: 1600000 op, 1111953666.00 ns, 694.9710 ns/op
+WorkloadActual   6: 1600000 op, 1118918167.00 ns, 699.3239 ns/op
+WorkloadActual   7: 1600000 op, 1145216458.00 ns, 715.7603 ns/op
+WorkloadActual   8: 1600000 op, 1154341833.00 ns, 721.4636 ns/op
+WorkloadActual   9: 1600000 op, 1223863250.00 ns, 764.9145 ns/op
+WorkloadActual  10: 1600000 op, 1204079000.00 ns, 752.5494 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 1600000 op, 1106679376.00 ns, 691.6746 ns/op
+WorkloadResult   2: 1600000 op, 1136564500.00 ns, 710.3528 ns/op
+WorkloadResult   3: 1600000 op, 1128827751.00 ns, 705.5173 ns/op
+WorkloadResult   4: 1600000 op, 1124913376.00 ns, 703.0709 ns/op
+WorkloadResult   5: 1600000 op, 1111953583.00 ns, 694.9710 ns/op
+WorkloadResult   6: 1600000 op, 1118918084.00 ns, 699.3238 ns/op
+WorkloadResult   7: 1600000 op, 1145216375.00 ns, 715.7602 ns/op
+WorkloadResult   8: 1600000 op, 1154341750.00 ns, 721.4636 ns/op
+// GC:  141 52 2 1171268704 1600000
+// Threading:  1600761 4334 1600000
+
+// AfterAll
+// Benchmark Process 20211 has exited with code 0.
+// Launch: 3 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"KvStore\", Load: Uniform, Clients: 256)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 1 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 84667.00 ns, 0.8467 ns/op
+WorkloadJitting  1: 100000 op, 81776833.00 ns, 817.7683 ns/op
+
+WorkloadPilot    1: 400000 op, 344356250.00 ns, 860.8906 ns/op
+WorkloadPilot    2: 1200000 op, 987699166.00 ns, 823.0826 ns/op
+
+WorkloadWarmup   1: 1200000 op, 942974667.00 ns, 785.8122 ns/op
+WorkloadWarmup   2: 1200000 op, 929968083.00 ns, 774.9734 ns/op
+WorkloadWarmup   3: 1200000 op, 917948917.00 ns, 764.9574 ns/op
+WorkloadWarmup   4: 1200000 op, 916688750.00 ns, 763.9073 ns/op
+WorkloadWarmup   5: 1200000 op, 930736709.00 ns, 775.6139 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 1200000 op, 943654333.00 ns, 786.3786 ns/op
+WorkloadActual   2: 1200000 op, 936500167.00 ns, 780.4168 ns/op
+WorkloadActual   3: 1200000 op, 979842000.00 ns, 816.5350 ns/op
+WorkloadActual   4: 1200000 op, 990416625.00 ns, 825.3472 ns/op
+WorkloadActual   5: 1200000 op, 973582209.00 ns, 811.3185 ns/op
+WorkloadActual   6: 1200000 op, 983352000.00 ns, 819.4600 ns/op
+WorkloadActual   7: 1200000 op, 1007931000.00 ns, 839.9425 ns/op
+WorkloadActual   8: 1200000 op, 1024852292.00 ns, 854.0436 ns/op
+WorkloadActual   9: 1200000 op, 1018288708.00 ns, 848.5739 ns/op
+WorkloadActual  10: 1200000 op, 1021922500.00 ns, 851.6021 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 1200000 op, 943654333.00 ns, 786.3786 ns/op
+WorkloadResult   2: 1200000 op, 936500167.00 ns, 780.4168 ns/op
+WorkloadResult   3: 1200000 op, 979842000.00 ns, 816.5350 ns/op
+WorkloadResult   4: 1200000 op, 990416625.00 ns, 825.3472 ns/op
+WorkloadResult   5: 1200000 op, 973582209.00 ns, 811.3185 ns/op
+WorkloadResult   6: 1200000 op, 983352000.00 ns, 819.4600 ns/op
+WorkloadResult   7: 1200000 op, 1007931000.00 ns, 839.9425 ns/op
+WorkloadResult   8: 1200000 op, 1024852292.00 ns, 854.0436 ns/op
+WorkloadResult   9: 1200000 op, 1018288708.00 ns, 848.5739 ns/op
+WorkloadResult  10: 1200000 op, 1021922500.00 ns, 851.6021 ns/op
+// GC:  106 42 2 878055816 1200000
+// Threading:  1200530 5084 1200000
+
+// AfterAll
+// Benchmark Process 20239 has exited with code 0.
+
+Mean = 713.000 ns, StdErr = 18.023 ns (2.53%), N = 28, StdDev = 95.367 ns
+Min = 565.501 ns, Q1 = 633.081 ns, Median = 704.294 ns, Q3 = 812.623 ns, Max = 854.044 ns
+IQR = 179.541 ns, LowerFence = 363.770 ns, UpperFence = 1,081.934 ns
+ConfidenceInterval = [646.503 ns; 779.496 ns] (CI 99.9%), Margin = 66.496 ns (9.33% of Mean)
+Skewness = 0.06, Kurtosis = 1.57, MValue = 3.8
+
+// ** Remained 6 (75.0%) benchmark(s) to run. Estimated finish 2026-11-28 21:44 (0h 6m from now) **
+// **************************
+// Benchmark: KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=KvStore, Load=HotKeys, Clients=4]
+// *** Execute ***
+// Launch: 1 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"KvStore\", Load: HotKeys, Clients: 4)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 2 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 97042.00 ns, 0.9704 ns/op
+WorkloadJitting  1: 100000 op, 144118500.00 ns, 1.4412 us/op
+
+WorkloadPilot    1: 400000 op, 834724375.00 ns, 2.0868 us/op
+
+WorkloadWarmup   1: 400000 op, 754970041.00 ns, 1.8874 us/op
+WorkloadWarmup   2: 400000 op, 697232917.00 ns, 1.7431 us/op
+WorkloadWarmup   3: 400000 op, 690743458.00 ns, 1.7269 us/op
+WorkloadWarmup   4: 400000 op, 705259625.00 ns, 1.7631 us/op
+WorkloadWarmup   5: 400000 op, 701681000.00 ns, 1.7542 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 400000 op, 696610333.00 ns, 1.7415 us/op
+WorkloadActual   2: 400000 op, 703899333.00 ns, 1.7597 us/op
+WorkloadActual   3: 400000 op, 719580958.00 ns, 1.7990 us/op
+WorkloadActual   4: 400000 op, 714307375.00 ns, 1.7858 us/op
+WorkloadActual   5: 400000 op, 721056666.00 ns, 1.8026 us/op
+WorkloadActual   6: 400000 op, 714463375.00 ns, 1.7862 us/op
+WorkloadActual   7: 400000 op, 739258666.00 ns, 1.8481 us/op
+WorkloadActual   8: 400000 op, 752867125.00 ns, 1.8822 us/op
+WorkloadActual   9: 400000 op, 756423209.00 ns, 1.8911 us/op
+WorkloadActual  10: 400000 op, 723872375.00 ns, 1.8097 us/op
+
+// AfterActualRun
+WorkloadResult   1: 400000 op, 696610333.00 ns, 1.7415 us/op
+WorkloadResult   2: 400000 op, 703899333.00 ns, 1.7597 us/op
+WorkloadResult   3: 400000 op, 719580958.00 ns, 1.7990 us/op
+WorkloadResult   4: 400000 op, 714307375.00 ns, 1.7858 us/op
+WorkloadResult   5: 400000 op, 721056666.00 ns, 1.8026 us/op
+WorkloadResult   6: 400000 op, 714463375.00 ns, 1.7862 us/op
+WorkloadResult   7: 400000 op, 739258666.00 ns, 1.8481 us/op
+WorkloadResult   8: 400000 op, 752867125.00 ns, 1.8822 us/op
+WorkloadResult   9: 400000 op, 756423209.00 ns, 1.8911 us/op
+WorkloadResult  10: 400000 op, 723872375.00 ns, 1.8097 us/op
+// GC:  35 0 0 292577496 400000
+// Threading:  397784 23516 400000
+
+// AfterAll
+// Benchmark Process 20244 has exited with code 0.
+// Launch: 2 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"KvStore\", Load: HotKeys, Clients: 4)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 2 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 117625.00 ns, 1.1763 ns/op
+WorkloadJitting  1: 100000 op, 145457625.00 ns, 1.4546 us/op
+
+WorkloadPilot    1: 400000 op, 803615875.00 ns, 2.0090 us/op
+
+WorkloadWarmup   1: 400000 op, 750531458.00 ns, 1.8763 us/op
+WorkloadWarmup   2: 400000 op, 710682750.00 ns, 1.7767 us/op
+WorkloadWarmup   3: 400000 op, 700823500.00 ns, 1.7521 us/op
+WorkloadWarmup   4: 400000 op, 692796042.00 ns, 1.7320 us/op
+WorkloadWarmup   5: 400000 op, 682613333.00 ns, 1.7065 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 400000 op, 682636333.00 ns, 1.7066 us/op
+WorkloadActual   2: 400000 op, 682297625.00 ns, 1.7057 us/op
+WorkloadActual   3: 400000 op, 680631542.00 ns, 1.7016 us/op
+WorkloadActual   4: 400000 op, 696819875.00 ns, 1.7420 us/op
+WorkloadActual   5: 400000 op, 706712625.00 ns, 1.7668 us/op
+WorkloadActual   6: 400000 op, 729411334.00 ns, 1.8235 us/op
+WorkloadActual   7: 400000 op, 746910542.00 ns, 1.8673 us/op
+WorkloadActual   8: 400000 op, 757637417.00 ns, 1.8941 us/op
+WorkloadActual   9: 400000 op, 746514708.00 ns, 1.8663 us/op
+WorkloadActual  10: 400000 op, 717084917.00 ns, 1.7927 us/op
+
+// AfterActualRun
+WorkloadResult   1: 400000 op, 682636333.00 ns, 1.7066 us/op
+WorkloadResult   2: 400000 op, 682297625.00 ns, 1.7057 us/op
+WorkloadResult   3: 400000 op, 680631542.00 ns, 1.7016 us/op
+WorkloadResult   4: 400000 op, 696819875.00 ns, 1.7420 us/op
+WorkloadResult   5: 400000 op, 706712625.00 ns, 1.7668 us/op
+WorkloadResult   6: 400000 op, 729411334.00 ns, 1.8235 us/op
+WorkloadResult   7: 400000 op, 746910542.00 ns, 1.8673 us/op
+WorkloadResult   8: 400000 op, 757637417.00 ns, 1.8941 us/op
+WorkloadResult   9: 400000 op, 746514708.00 ns, 1.8663 us/op
+WorkloadResult  10: 400000 op, 717084917.00 ns, 1.7927 us/op
+// GC:  35 1 0 292616080 400000
+// Threading:  398332 18780 400000
+
+// AfterAll
+// Benchmark Process 20247 has exited with code 0.
+// Launch: 3 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"KvStore\", Load: HotKeys, Clients: 4)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 2 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 134750.00 ns, 1.3475 ns/op
+WorkloadJitting  1: 100000 op, 160111917.00 ns, 1.6011 us/op
+
+WorkloadPilot    1: 400000 op, 963267250.00 ns, 2.4082 us/op
+
+WorkloadWarmup   1: 400000 op, 849840417.00 ns, 2.1246 us/op
+WorkloadWarmup   2: 400000 op, 771946334.00 ns, 1.9299 us/op
+WorkloadWarmup   3: 400000 op, 774719084.00 ns, 1.9368 us/op
+WorkloadWarmup   4: 400000 op, 758803250.00 ns, 1.8970 us/op
+WorkloadWarmup   5: 400000 op, 756093542.00 ns, 1.8902 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 400000 op, 757627333.00 ns, 1.8941 us/op
+WorkloadActual   2: 400000 op, 763729208.00 ns, 1.9093 us/op
+WorkloadActual   3: 400000 op, 775627291.00 ns, 1.9391 us/op
+WorkloadActual   4: 400000 op, 749422166.00 ns, 1.8736 us/op
+WorkloadActual   5: 400000 op, 752337792.00 ns, 1.8808 us/op
+WorkloadActual   6: 400000 op, 775433791.00 ns, 1.9386 us/op
+WorkloadActual   7: 400000 op, 773098708.00 ns, 1.9327 us/op
+WorkloadActual   8: 400000 op, 792504208.00 ns, 1.9813 us/op
+WorkloadActual   9: 400000 op, 763033709.00 ns, 1.9076 us/op
+WorkloadActual  10: 400000 op, 752009625.00 ns, 1.8800 us/op
+
+// AfterActualRun
+WorkloadResult   1: 400000 op, 757627333.00 ns, 1.8941 us/op
+WorkloadResult   2: 400000 op, 763729208.00 ns, 1.9093 us/op
+WorkloadResult   3: 400000 op, 775627291.00 ns, 1.9391 us/op
+WorkloadResult   4: 400000 op, 749422166.00 ns, 1.8736 us/op
+WorkloadResult   5: 400000 op, 752337792.00 ns, 1.8808 us/op
+WorkloadResult   6: 400000 op, 775433791.00 ns, 1.9386 us/op
+WorkloadResult   7: 400000 op, 773098708.00 ns, 1.9327 us/op
+WorkloadResult   8: 400000 op, 792504208.00 ns, 1.9813 us/op
+WorkloadResult   9: 400000 op, 763033709.00 ns, 1.9076 us/op
+WorkloadResult  10: 400000 op, 752009625.00 ns, 1.8800 us/op
+// GC:  35 1 0 292658264 400000
+// Threading:  397642 21503 400000
+
+// AfterAll
+// Benchmark Process 20251 has exited with code 0.
+
+Mean = 1.837 us, StdErr = 0.014 us (0.76%), N = 30, StdDev = 0.077 us
+Min = 1.702 us, Q1 = 1.786 us, Median = 1.857 us, Q3 = 1.893 us, Max = 1.981 us
+IQR = 0.107 us, LowerFence = 1.625 us, UpperFence = 2.054 us
+ConfidenceInterval = [1.786 us; 1.888 us] (CI 99.9%), Margin = 0.051 us (2.80% of Mean)
+Skewness = -0.17, Kurtosis = 1.9, MValue = 3.17
+
+// ** Remained 5 (62.5%) benchmark(s) to run. Estimated finish 2026-11-28 21:43 (0h 4m from now) **
+// **************************
+// Benchmark: KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=KvStore, Load=HotKeys, Clients=256]
+// *** Execute ***
+// Launch: 1 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"KvStore\", Load: HotKeys, Clients: 256)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 3 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 2278000.00 ns, 22.7800 ns/op
+WorkloadJitting  1: 100000 op, 95691750.00 ns, 956.9175 ns/op
+
+WorkloadPilot    1: 400000 op, 378313584.00 ns, 945.7840 ns/op
+WorkloadPilot    2: 1100000 op, 1086568208.00 ns, 987.7893 ns/op
+
+WorkloadWarmup   1: 1100000 op, 971841000.00 ns, 883.4918 ns/op
+WorkloadWarmup   2: 1100000 op, 1014764792.00 ns, 922.5134 ns/op
+WorkloadWarmup   3: 1100000 op, 1002728209.00 ns, 911.5711 ns/op
+WorkloadWarmup   4: 1100000 op, 959848875.00 ns, 872.5899 ns/op
+WorkloadWarmup   5: 1100000 op, 983564750.00 ns, 894.1498 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 1100000 op, 988932125.00 ns, 899.0292 ns/op
+WorkloadActual   2: 1100000 op, 992457584.00 ns, 902.2342 ns/op
+WorkloadActual   3: 1100000 op, 967712584.00 ns, 879.7387 ns/op
+WorkloadActual   4: 1100000 op, 1007360084.00 ns, 915.7819 ns/op
+WorkloadActual   5: 1100000 op, 953763500.00 ns, 867.0577 ns/op
+WorkloadActual   6: 1100000 op, 922163000.00 ns, 838.3300 ns/op
+WorkloadActual   7: 1100000 op, 1008035125.00 ns, 916.3956 ns/op
+WorkloadActual   8: 1100000 op, 1021442708.00 ns, 928.5843 ns/op
+WorkloadActual   9: 1100000 op, 922674041.00 ns, 838.7946 ns/op
+WorkloadActual  10: 1100000 op, 981777584.00 ns, 892.5251 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 1100000 op, 988932125.00 ns, 899.0292 ns/op
+WorkloadResult   2: 1100000 op, 992457584.00 ns, 902.2342 ns/op
+WorkloadResult   3: 1100000 op, 967712584.00 ns, 879.7387 ns/op
+WorkloadResult   4: 1100000 op, 1007360084.00 ns, 915.7819 ns/op
+WorkloadResult   5: 1100000 op, 953763500.00 ns, 867.0577 ns/op
+WorkloadResult   6: 1100000 op, 922163000.00 ns, 838.3300 ns/op
+WorkloadResult   7: 1100000 op, 1008035125.00 ns, 916.3956 ns/op
+WorkloadResult   8: 1100000 op, 1021442708.00 ns, 928.5843 ns/op
+WorkloadResult   9: 1100000 op, 922674041.00 ns, 838.7946 ns/op
+WorkloadResult  10: 1100000 op, 981777584.00 ns, 892.5251 ns/op
+// GC:  97 31 0 804627984 1100000
+// Threading:  1097468 8157 1100000
+
+// AfterAll
+// Benchmark Process 20255 has exited with code 0.
+// Launch: 2 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"KvStore\", Load: HotKeys, Clients: 256)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 3 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 111458.00 ns, 1.1146 ns/op
+WorkloadJitting  1: 100000 op, 82050875.00 ns, 820.5088 ns/op
+
+WorkloadPilot    1: 400000 op, 401132792.00 ns, 1.0028 us/op
+WorkloadPilot    2: 1000000 op, 1040389459.00 ns, 1.0404 us/op
+
+WorkloadWarmup   1: 1000000 op, 888256875.00 ns, 888.2569 ns/op
+WorkloadWarmup   2: 1000000 op, 825215500.00 ns, 825.2155 ns/op
+WorkloadWarmup   3: 1000000 op, 846277417.00 ns, 846.2774 ns/op
+WorkloadWarmup   4: 1000000 op, 874335667.00 ns, 874.3357 ns/op
+WorkloadWarmup   5: 1000000 op, 831312167.00 ns, 831.3122 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 1000000 op, 856067667.00 ns, 856.0677 ns/op
+WorkloadActual   2: 1000000 op, 894655084.00 ns, 894.6551 ns/op
+WorkloadActual   3: 1000000 op, 821973583.00 ns, 821.9736 ns/op
+WorkloadActual   4: 1000000 op, 828929667.00 ns, 828.9297 ns/op
+WorkloadActual   5: 1000000 op, 862721250.00 ns, 862.7213 ns/op
+WorkloadActual   6: 1000000 op, 871242083.00 ns, 871.2421 ns/op
+WorkloadActual   7: 1000000 op, 839644125.00 ns, 839.6441 ns/op
+WorkloadActual   8: 1000000 op, 848774125.00 ns, 848.7741 ns/op
+WorkloadActual   9: 1000000 op, 833539959.00 ns, 833.5400 ns/op
+WorkloadActual  10: 1000000 op, 879833208.00 ns, 879.8332 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 1000000 op, 856067667.00 ns, 856.0677 ns/op
+WorkloadResult   2: 1000000 op, 894655084.00 ns, 894.6551 ns/op
+WorkloadResult   3: 1000000 op, 821973583.00 ns, 821.9736 ns/op
+WorkloadResult   4: 1000000 op, 828929667.00 ns, 828.9297 ns/op
+WorkloadResult   5: 1000000 op, 862721250.00 ns, 862.7213 ns/op
+WorkloadResult   6: 1000000 op, 871242083.00 ns, 871.2421 ns/op
+WorkloadResult   7: 1000000 op, 839644125.00 ns, 839.6441 ns/op
+WorkloadResult   8: 1000000 op, 848774125.00 ns, 848.7741 ns/op
+WorkloadResult   9: 1000000 op, 833539959.00 ns, 833.5400 ns/op
+WorkloadResult  10: 1000000 op, 879833208.00 ns, 879.8332 ns/op
+// GC:  88 34 0 731625976 1000000
+// Threading:  999434 6315 1000000
+
+// AfterAll
+// Benchmark Process 20259 has exited with code 0.
+// Launch: 3 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"KvStore\", Load: HotKeys, Clients: 256)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 3 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 106625.00 ns, 1.0663 ns/op
+WorkloadJitting  1: 100000 op, 91734792.00 ns, 917.3479 ns/op
+
+WorkloadPilot    1: 400000 op, 362256208.00 ns, 905.6405 ns/op
+WorkloadPilot    2: 1100000 op, 1145496875.00 ns, 1.0414 us/op
+
+WorkloadWarmup   1: 1100000 op, 903862042.00 ns, 821.6928 ns/op
+WorkloadWarmup   2: 1100000 op, 892541500.00 ns, 811.4014 ns/op
+WorkloadWarmup   3: 1100000 op, 897882458.00 ns, 816.2568 ns/op
+WorkloadWarmup   4: 1100000 op, 899690458.00 ns, 817.9004 ns/op
+WorkloadWarmup   5: 1100000 op, 894869959.00 ns, 813.5181 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 1100000 op, 890480708.00 ns, 809.5279 ns/op
+WorkloadActual   2: 1100000 op, 893966667.00 ns, 812.6970 ns/op
+WorkloadActual   3: 1100000 op, 870464042.00 ns, 791.3309 ns/op
+WorkloadActual   4: 1100000 op, 879697583.00 ns, 799.7251 ns/op
+WorkloadActual   5: 1100000 op, 892252750.00 ns, 811.1389 ns/op
+WorkloadActual   6: 1100000 op, 901059333.00 ns, 819.1448 ns/op
+WorkloadActual   7: 1100000 op, 906601792.00 ns, 824.1834 ns/op
+WorkloadActual   8: 1100000 op, 876260125.00 ns, 796.6001 ns/op
+WorkloadActual   9: 1100000 op, 877655584.00 ns, 797.8687 ns/op
+WorkloadActual  10: 1100000 op, 934664000.00 ns, 849.6945 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 1100000 op, 890480708.00 ns, 809.5279 ns/op
+WorkloadResult   2: 1100000 op, 893966667.00 ns, 812.6970 ns/op
+WorkloadResult   3: 1100000 op, 870464042.00 ns, 791.3309 ns/op
+WorkloadResult   4: 1100000 op, 879697583.00 ns, 799.7251 ns/op
+WorkloadResult   5: 1100000 op, 892252750.00 ns, 811.1389 ns/op
+WorkloadResult   6: 1100000 op, 901059333.00 ns, 819.1448 ns/op
+WorkloadResult   7: 1100000 op, 906601792.00 ns, 824.1834 ns/op
+WorkloadResult   8: 1100000 op, 876260125.00 ns, 796.6001 ns/op
+WorkloadResult   9: 1100000 op, 877655584.00 ns, 797.8687 ns/op
+// GC:  97 33 0 804687984 1100000
+// Threading:  1098185 7451 1100000
+
+// AfterAll
+// Benchmark Process 20264 has exited with code 0.
+
+Mean = 850.968 ns, StdErr = 7.535 ns (0.89%), N = 29, StdDev = 40.577 ns
+Min = 791.331 ns, Q1 = 819.145 ns, Median = 839.644 ns, Q3 = 879.833 ns, Max = 928.584 ns
+IQR = 60.688 ns, LowerFence = 728.112 ns, UpperFence = 970.866 ns
+ConfidenceInterval = [823.285 ns; 878.651 ns] (CI 99.9%), Margin = 27.683 ns (3.25% of Mean)
+Skewness = 0.28, Kurtosis = 1.77, MValue = 2.55
+
+// ** Remained 4 (50.0%) benchmark(s) to run. Estimated finish 2026-11-28 21:42 (0h 3m from now) **
+// **************************
+// Benchmark: KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=ShardedMap, Load=Uniform, Clients=4]
+// *** Execute ***
+// Launch: 1 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"ShardedMap\", Load: Uniform, Clients: 4)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 4 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 98667.00 ns, 0.9867 ns/op
+WorkloadJitting  1: 100000 op, 9119917.00 ns, 91.1992 ns/op
+
+OverheadJitting  2: 1600000 op, 160917.00 ns, 0.1006 ns/op
+WorkloadJitting  2: 1600000 op, 70833000.00 ns, 44.2706 ns/op
+
+WorkloadPilot    1: 1600000 op, 70700041.00 ns, 44.1875 ns/op
+WorkloadPilot    2: 24000000 op, 1094129250.00 ns, 45.5887 ns/op
+WorkloadPilot    3: 22400000 op, 983971000.00 ns, 43.9273 ns/op
+WorkloadPilot    4: 24000000 op, 1074754458.00 ns, 44.7814 ns/op
+WorkloadPilot    5: 22400000 op, 1008099584.00 ns, 45.0044 ns/op
+
+OverheadWarmup   1: 22400000 op, 2458.00 ns, 0.0001 ns/op
+OverheadWarmup   2: 22400000 op, 1250.00 ns, 0.0001 ns/op
+OverheadWarmup   3: 22400000 op, 1375.00 ns, 0.0001 ns/op
+OverheadWarmup   4: 22400000 op, 1166.00 ns, 0.0001 ns/op
+OverheadWarmup   5: 22400000 op, 1083.00 ns, 0.0000 ns/op
+OverheadWarmup   6: 22400000 op, 916.00 ns, 0.0000 ns/op
+OverheadWarmup   7: 22400000 op, 1083.00 ns, 0.0000 ns/op
+OverheadWarmup   8: 22400000 op, 1000.00 ns, 0.0000 ns/op
+
+OverheadActual   1: 22400000 op, 917.00 ns, 0.0000 ns/op
+OverheadActual   2: 22400000 op, 1042.00 ns, 0.0000 ns/op
+OverheadActual   3: 22400000 op, 958.00 ns, 0.0000 ns/op
+OverheadActual   4: 22400000 op, 833.00 ns, 0.0000 ns/op
+OverheadActual   5: 22400000 op, 917.00 ns, 0.0000 ns/op
+OverheadActual   6: 22400000 op, 959.00 ns, 0.0000 ns/op
+OverheadActual   7: 22400000 op, 958.00 ns, 0.0000 ns/op
+OverheadActual   8: 22400000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual   9: 22400000 op, 958.00 ns, 0.0000 ns/op
+OverheadActual  10: 22400000 op, 792.00 ns, 0.0000 ns/op
+OverheadActual  11: 22400000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual  12: 22400000 op, 958.00 ns, 0.0000 ns/op
+OverheadActual  13: 22400000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual  14: 22400000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual  15: 22400000 op, 833.00 ns, 0.0000 ns/op
+OverheadActual  16: 22400000 op, 1334.00 ns, 0.0001 ns/op
+OverheadActual  17: 22400000 op, 1041.00 ns, 0.0000 ns/op
+OverheadActual  18: 22400000 op, 959.00 ns, 0.0000 ns/op
+OverheadActual  19: 22400000 op, 917.00 ns, 0.0000 ns/op
+OverheadActual  20: 22400000 op, 875.00 ns, 0.0000 ns/op
+
+WorkloadWarmup   1: 22400000 op, 990827750.00 ns, 44.2334 ns/op
+WorkloadWarmup   2: 22400000 op, 988749625.00 ns, 44.1406 ns/op
+WorkloadWarmup   3: 22400000 op, 1032878375.00 ns, 46.1106 ns/op
+WorkloadWarmup   4: 22400000 op, 1054861250.00 ns, 47.0920 ns/op
+WorkloadWarmup   5: 22400000 op, 977915667.00 ns, 43.6569 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 22400000 op, 967654166.00 ns, 43.1988 ns/op
+WorkloadActual   2: 22400000 op, 974980208.00 ns, 43.5259 ns/op
+WorkloadActual   3: 22400000 op, 971935084.00 ns, 43.3900 ns/op
+WorkloadActual   4: 22400000 op, 969510667.00 ns, 43.2817 ns/op
+WorkloadActual   5: 22400000 op, 971426208.00 ns, 43.3672 ns/op
+WorkloadActual   6: 22400000 op, 960248625.00 ns, 42.8682 ns/op
+WorkloadActual   7: 22400000 op, 985310250.00 ns, 43.9871 ns/op
+WorkloadActual   8: 22400000 op, 965816583.00 ns, 43.1168 ns/op
+WorkloadActual   9: 22400000 op, 947767042.00 ns, 42.3110 ns/op
+WorkloadActual  10: 22400000 op, 974009500.00 ns, 43.4826 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 22400000 op, 967653208.00 ns, 43.1988 ns/op
+WorkloadResult   2: 22400000 op, 974979250.00 ns, 43.5259 ns/op
+WorkloadResult   3: 22400000 op, 971934126.00 ns, 43.3899 ns/op
+WorkloadResult   4: 22400000 op, 969509709.00 ns, 43.2817 ns/op
+WorkloadResult   5: 22400000 op, 971425250.00 ns, 43.3672 ns/op
+WorkloadResult   6: 22400000 op, 960247667.00 ns, 42.8682 ns/op
+WorkloadResult   7: 22400000 op, 965815625.00 ns, 43.1168 ns/op
+WorkloadResult   8: 22400000 op, 947766084.00 ns, 42.3110 ns/op
+WorkloadResult   9: 22400000 op, 974008542.00 ns, 43.4825 ns/op
+// GC:  107 35 0 896215040 22400000
+// Threading:  896 344 22400000
+
+// AfterAll
+// Benchmark Process 20269 has exited with code 0.
+// Launch: 2 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"ShardedMap\", Load: Uniform, Clients: 4)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 4 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 89875.00 ns, 0.8988 ns/op
+WorkloadJitting  1: 100000 op, 8012916.00 ns, 80.1292 ns/op
+
+OverheadJitting  2: 1600000 op, 151666.00 ns, 0.0948 ns/op
+WorkloadJitting  2: 1600000 op, 58961958.00 ns, 36.8512 ns/op
+
+WorkloadPilot    1: 1600000 op, 62594166.00 ns, 39.1214 ns/op
+WorkloadPilot    2: 25600000 op, 1222550416.00 ns, 47.7559 ns/op
+WorkloadPilot    3: 22400000 op, 931633084.00 ns, 41.5908 ns/op
+WorkloadPilot    4: 24000000 op, 988241333.00 ns, 41.1767 ns/op
+WorkloadPilot    5: 25600000 op, 1068757750.00 ns, 41.7483 ns/op
+WorkloadPilot    6: 24000000 op, 968451583.00 ns, 40.3521 ns/op
+WorkloadPilot    7: 25600000 op, 1034172708.00 ns, 40.3974 ns/op
+
+OverheadWarmup   1: 25600000 op, 2250.00 ns, 0.0001 ns/op
+OverheadWarmup   2: 25600000 op, 1125.00 ns, 0.0000 ns/op
+OverheadWarmup   3: 25600000 op, 1000.00 ns, 0.0000 ns/op
+OverheadWarmup   4: 25600000 op, 1042.00 ns, 0.0000 ns/op
+OverheadWarmup   5: 25600000 op, 1084.00 ns, 0.0000 ns/op
+OverheadWarmup   6: 25600000 op, 1042.00 ns, 0.0000 ns/op
+OverheadWarmup   7: 25600000 op, 1333.00 ns, 0.0001 ns/op
+OverheadWarmup   8: 25600000 op, 1125.00 ns, 0.0000 ns/op
+
+OverheadActual   1: 25600000 op, 1041.00 ns, 0.0000 ns/op
+OverheadActual   2: 25600000 op, 1125.00 ns, 0.0000 ns/op
+OverheadActual   3: 25600000 op, 1083.00 ns, 0.0000 ns/op
+OverheadActual   4: 25600000 op, 1083.00 ns, 0.0000 ns/op
+OverheadActual   5: 25600000 op, 1041.00 ns, 0.0000 ns/op
+OverheadActual   6: 25600000 op, 1125.00 ns, 0.0000 ns/op
+OverheadActual   7: 25600000 op, 1042.00 ns, 0.0000 ns/op
+OverheadActual   8: 25600000 op, 917.00 ns, 0.0000 ns/op
+OverheadActual   9: 25600000 op, 1083.00 ns, 0.0000 ns/op
+OverheadActual  10: 25600000 op, 1042.00 ns, 0.0000 ns/op
+OverheadActual  11: 25600000 op, 1084.00 ns, 0.0000 ns/op
+OverheadActual  12: 25600000 op, 1083.00 ns, 0.0000 ns/op
+OverheadActual  13: 25600000 op, 959.00 ns, 0.0000 ns/op
+OverheadActual  14: 25600000 op, 1042.00 ns, 0.0000 ns/op
+OverheadActual  15: 25600000 op, 1084.00 ns, 0.0000 ns/op
+OverheadActual  16: 25600000 op, 1042.00 ns, 0.0000 ns/op
+OverheadActual  17: 25600000 op, 1042.00 ns, 0.0000 ns/op
+
+WorkloadWarmup   1: 25600000 op, 1044549958.00 ns, 40.8027 ns/op
+WorkloadWarmup   2: 25600000 op, 1036257584.00 ns, 40.4788 ns/op
+WorkloadWarmup   3: 25600000 op, 1026141000.00 ns, 40.0836 ns/op
+WorkloadWarmup   4: 25600000 op, 1034259042.00 ns, 40.4007 ns/op
+WorkloadWarmup   5: 25600000 op, 1017583875.00 ns, 39.7494 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 25600000 op, 1015795042.00 ns, 39.6795 ns/op
+WorkloadActual   2: 25600000 op, 1017173416.00 ns, 39.7333 ns/op
+WorkloadActual   3: 25600000 op, 1017567958.00 ns, 39.7487 ns/op
+WorkloadActual   4: 25600000 op, 1017393209.00 ns, 39.7419 ns/op
+WorkloadActual   5: 25600000 op, 1016332875.00 ns, 39.7005 ns/op
+WorkloadActual   6: 25600000 op, 1000914708.00 ns, 39.0982 ns/op
+WorkloadActual   7: 25600000 op, 993393625.00 ns, 38.8044 ns/op
+WorkloadActual   8: 25600000 op, 1010183583.00 ns, 39.4603 ns/op
+WorkloadActual   9: 25600000 op, 1046065833.00 ns, 40.8619 ns/op
+WorkloadActual  10: 25600000 op, 1050125334.00 ns, 41.0205 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 25600000 op, 1015794000.00 ns, 39.6795 ns/op
+WorkloadResult   2: 25600000 op, 1017172374.00 ns, 39.7333 ns/op
+WorkloadResult   3: 25600000 op, 1017566916.00 ns, 39.7487 ns/op
+WorkloadResult   4: 25600000 op, 1017392167.00 ns, 39.7419 ns/op
+WorkloadResult   5: 25600000 op, 1016331833.00 ns, 39.7005 ns/op
+WorkloadResult   6: 25600000 op, 1000913666.00 ns, 39.0982 ns/op
+WorkloadResult   7: 25600000 op, 993392583.00 ns, 38.8044 ns/op
+WorkloadResult   8: 25600000 op, 1010182541.00 ns, 39.4603 ns/op
+// GC:  122 40 0 1024245760 25600000
+// Threading:  1024 252 25600000
+
+// AfterAll
+// Benchmark Process 20280 has exited with code 0.
+// Launch: 3 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"ShardedMap\", Load: Uniform, Clients: 4)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 4 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 90333.00 ns, 0.9033 ns/op
+WorkloadJitting  1: 100000 op, 7873542.00 ns, 78.7354 ns/op
+
+OverheadJitting  2: 1600000 op, 148375.00 ns, 0.0927 ns/op
+WorkloadJitting  2: 1600000 op, 59747750.00 ns, 37.3423 ns/op
+
+WorkloadPilot    1: 1600000 op, 57830584.00 ns, 36.1441 ns/op
+WorkloadPilot    2: 28800000 op, 1141647583.00 ns, 39.6405 ns/op
+WorkloadPilot    3: 25600000 op, 965188500.00 ns, 37.7027 ns/op
+WorkloadPilot    4: 27200000 op, 1040395667.00 ns, 38.2498 ns/op
+
+OverheadWarmup   1: 27200000 op, 2208.00 ns, 0.0001 ns/op
+OverheadWarmup   2: 27200000 op, 1292.00 ns, 0.0000 ns/op
+OverheadWarmup   3: 27200000 op, 1167.00 ns, 0.0000 ns/op
+OverheadWarmup   4: 27200000 op, 1459.00 ns, 0.0001 ns/op
+OverheadWarmup   5: 27200000 op, 1125.00 ns, 0.0000 ns/op
+OverheadWarmup   6: 27200000 op, 1083.00 ns, 0.0000 ns/op
+OverheadWarmup   7: 27200000 op, 1125.00 ns, 0.0000 ns/op
+OverheadWarmup   8: 27200000 op, 1167.00 ns, 0.0000 ns/op
+OverheadWarmup   9: 27200000 op, 1167.00 ns, 0.0000 ns/op
+
+OverheadActual   1: 27200000 op, 1083.00 ns, 0.0000 ns/op
+OverheadActual   2: 27200000 op, 1208.00 ns, 0.0000 ns/op
+OverheadActual   3: 27200000 op, 1083.00 ns, 0.0000 ns/op
+OverheadActual   4: 27200000 op, 1125.00 ns, 0.0000 ns/op
+OverheadActual   5: 27200000 op, 1125.00 ns, 0.0000 ns/op
+OverheadActual   6: 27200000 op, 1125.00 ns, 0.0000 ns/op
+OverheadActual   7: 27200000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual   8: 27200000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual   9: 27200000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual  10: 27200000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual  11: 27200000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual  12: 27200000 op, 1042.00 ns, 0.0000 ns/op
+OverheadActual  13: 27200000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual  14: 27200000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual  15: 27200000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual  16: 27200000 op, 792.00 ns, 0.0000 ns/op
+OverheadActual  17: 27200000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual  18: 27200000 op, 916.00 ns, 0.0000 ns/op
+OverheadActual  19: 27200000 op, 1042.00 ns, 0.0000 ns/op
+OverheadActual  20: 27200000 op, 1375.00 ns, 0.0001 ns/op
+
+WorkloadWarmup   1: 27200000 op, 1042047250.00 ns, 38.3106 ns/op
+WorkloadWarmup   2: 27200000 op, 1037631458.00 ns, 38.1482 ns/op
+WorkloadWarmup   3: 27200000 op, 1023027834.00 ns, 37.6113 ns/op
+WorkloadWarmup   4: 27200000 op, 1038806375.00 ns, 38.1914 ns/op
+WorkloadWarmup   5: 27200000 op, 1023924500.00 ns, 37.6443 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 27200000 op, 1033019542.00 ns, 37.9787 ns/op
+WorkloadActual   2: 27200000 op, 1034409667.00 ns, 38.0298 ns/op
+WorkloadActual   3: 27200000 op, 1033313709.00 ns, 37.9895 ns/op
+WorkloadActual   4: 27200000 op, 1066375166.00 ns, 39.2050 ns/op
+WorkloadActual   5: 27200000 op, 1052083959.00 ns, 38.6796 ns/op
+WorkloadActual   6: 27200000 op, 1045251958.00 ns, 38.4284 ns/op
+WorkloadActual   7: 27200000 op, 1014189042.00 ns, 37.2864 ns/op
+WorkloadActual   8: 27200000 op, 1040692084.00 ns, 38.2607 ns/op
+WorkloadActual   9: 27200000 op, 1054699541.00 ns, 38.7757 ns/op
+WorkloadActual  10: 27200000 op, 1011508250.00 ns, 37.1878 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 27200000 op, 1033018542.00 ns, 37.9786 ns/op
+WorkloadResult   2: 27200000 op, 1034408667.00 ns, 38.0297 ns/op
+WorkloadResult   3: 27200000 op, 1033312709.00 ns, 37.9894 ns/op
+WorkloadResult   4: 27200000 op, 1066374166.00 ns, 39.2049 ns/op
+WorkloadResult   5: 27200000 op, 1052082959.00 ns, 38.6795 ns/op
+WorkloadResult   6: 27200000 op, 1045250958.00 ns, 38.4283 ns/op
+WorkloadResult   7: 27200000 op, 1014188042.00 ns, 37.2863 ns/op
+WorkloadResult   8: 27200000 op, 1040691084.00 ns, 38.2607 ns/op
+WorkloadResult   9: 27200000 op, 1054698541.00 ns, 38.7757 ns/op
+WorkloadResult  10: 27200000 op, 1011507250.00 ns, 37.1878 ns/op
+// GC:  130 43 0 1088261120 27200000
+// Threading:  1088 303 27200000
+
+// AfterAll
+// Benchmark Process 20285 has exited with code 0.
+
+Mean = 40.234 ns, StdErr = 0.430 ns (1.07%), N = 27, StdDev = 2.234 ns
+Min = 37.188 ns, Q1 = 38.554 ns, Median = 39.679 ns, Q3 = 42.992 ns, Max = 43.526 ns
+IQR = 4.439 ns, LowerFence = 31.896 ns, UpperFence = 49.650 ns
+ConfidenceInterval = [38.641 ns; 41.828 ns] (CI 99.9%), Margin = 1.594 ns (3.96% of Mean)
+Skewness = 0.41, Kurtosis = 1.49, MValue = 3.13
+
+// ** Remained 3 (37.5%) benchmark(s) to run. Estimated finish 2026-11-28 21:43 (0h 2m from now) **
+// **************************
+// Benchmark: KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=ShardedMap, Load=Uniform, Clients=256]
+// *** Execute ***
+// Launch: 1 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"ShardedMap\", Load: Uniform, Clients: 256)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 5 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 87333.00 ns, 0.8733 ns/op
+WorkloadJitting  1: 100000 op, 7939666.00 ns, 79.3967 ns/op
+
+OverheadJitting  2: 1600000 op, 160083.00 ns, 0.1001 ns/op
+WorkloadJitting  2: 1600000 op, 78143167.00 ns, 48.8395 ns/op
+
+WorkloadPilot    1: 1600000 op, 79580084.00 ns, 49.7376 ns/op
+WorkloadPilot    2: 20800000 op, 1018011333.00 ns, 48.9429 ns/op
+
+OverheadWarmup   1: 20800000 op, 2125.00 ns, 0.0001 ns/op
+OverheadWarmup   2: 20800000 op, 958.00 ns, 0.0000 ns/op
+OverheadWarmup   3: 20800000 op, 792.00 ns, 0.0000 ns/op
+OverheadWarmup   4: 20800000 op, 917.00 ns, 0.0000 ns/op
+OverheadWarmup   5: 20800000 op, 959.00 ns, 0.0000 ns/op
+OverheadWarmup   6: 20800000 op, 916.00 ns, 0.0000 ns/op
+OverheadWarmup   7: 20800000 op, 959.00 ns, 0.0000 ns/op
+OverheadWarmup   8: 20800000 op, 916.00 ns, 0.0000 ns/op
+
+OverheadActual   1: 20800000 op, 917.00 ns, 0.0000 ns/op
+OverheadActual   2: 20800000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual   3: 20800000 op, 708.00 ns, 0.0000 ns/op
+OverheadActual   4: 20800000 op, 916.00 ns, 0.0000 ns/op
+OverheadActual   5: 20800000 op, 958.00 ns, 0.0000 ns/op
+OverheadActual   6: 20800000 op, 916.00 ns, 0.0000 ns/op
+OverheadActual   7: 20800000 op, 917.00 ns, 0.0000 ns/op
+OverheadActual   8: 20800000 op, 792.00 ns, 0.0000 ns/op
+OverheadActual   9: 20800000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual  10: 20800000 op, 917.00 ns, 0.0000 ns/op
+OverheadActual  11: 20800000 op, 792.00 ns, 0.0000 ns/op
+OverheadActual  12: 20800000 op, 792.00 ns, 0.0000 ns/op
+OverheadActual  13: 20800000 op, 1250.00 ns, 0.0001 ns/op
+OverheadActual  14: 20800000 op, 708.00 ns, 0.0000 ns/op
+OverheadActual  15: 20800000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual  16: 20800000 op, 916.00 ns, 0.0000 ns/op
+OverheadActual  17: 20800000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual  18: 20800000 op, 1250.00 ns, 0.0001 ns/op
+OverheadActual  19: 20800000 op, 916.00 ns, 0.0000 ns/op
+OverheadActual  20: 20800000 op, 792.00 ns, 0.0000 ns/op
+
+WorkloadWarmup   1: 20800000 op, 923066250.00 ns, 44.3782 ns/op
+WorkloadWarmup   2: 20800000 op, 952343000.00 ns, 45.7857 ns/op
+WorkloadWarmup   3: 20800000 op, 935584584.00 ns, 44.9800 ns/op
+WorkloadWarmup   4: 20800000 op, 939429375.00 ns, 45.1649 ns/op
+WorkloadWarmup   5: 20800000 op, 933425584.00 ns, 44.8762 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 20800000 op, 972073291.00 ns, 46.7343 ns/op
+WorkloadActual   2: 20800000 op, 938660625.00 ns, 45.1279 ns/op
+WorkloadActual   3: 20800000 op, 959067375.00 ns, 46.1090 ns/op
+WorkloadActual   4: 20800000 op, 940932375.00 ns, 45.2371 ns/op
+WorkloadActual   5: 20800000 op, 940486416.00 ns, 45.2157 ns/op
+WorkloadActual   6: 20800000 op, 935110292.00 ns, 44.9572 ns/op
+WorkloadActual   7: 20800000 op, 945958167.00 ns, 45.4788 ns/op
+WorkloadActual   8: 20800000 op, 931009791.00 ns, 44.7601 ns/op
+WorkloadActual   9: 20800000 op, 936295666.00 ns, 45.0142 ns/op
+WorkloadActual  10: 20800000 op, 931711833.00 ns, 44.7938 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 20800000 op, 938659729.50 ns, 45.1279 ns/op
+WorkloadResult   2: 20800000 op, 940931479.50 ns, 45.2371 ns/op
+WorkloadResult   3: 20800000 op, 940485520.50 ns, 45.2157 ns/op
+WorkloadResult   4: 20800000 op, 935109396.50 ns, 44.9572 ns/op
+WorkloadResult   5: 20800000 op, 945957271.50 ns, 45.4787 ns/op
+WorkloadResult   6: 20800000 op, 931008895.50 ns, 44.7600 ns/op
+WorkloadResult   7: 20800000 op, 936294770.50 ns, 45.0142 ns/op
+WorkloadResult   8: 20800000 op, 931710937.50 ns, 44.7938 ns/op
+// GC:  100 50 0 840093648 20800000
+// Threading:  53248 7117 20800000
+
+// AfterAll
+// Benchmark Process 20290 has exited with code 0.
+// Launch: 2 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"ShardedMap\", Load: Uniform, Clients: 256)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 5 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 90625.00 ns, 0.9063 ns/op
+WorkloadJitting  1: 100000 op, 8211167.00 ns, 82.1117 ns/op
+
+OverheadJitting  2: 1600000 op, 127166.00 ns, 0.0795 ns/op
+WorkloadJitting  2: 1600000 op, 79814458.00 ns, 49.8840 ns/op
+
+WorkloadPilot    1: 1600000 op, 82205416.00 ns, 51.3784 ns/op
+WorkloadPilot    2: 20800000 op, 1025369542.00 ns, 49.2966 ns/op
+
+OverheadWarmup   1: 20800000 op, 2417.00 ns, 0.0001 ns/op
+OverheadWarmup   2: 20800000 op, 1166.00 ns, 0.0001 ns/op
+OverheadWarmup   3: 20800000 op, 1000.00 ns, 0.0000 ns/op
+OverheadWarmup   4: 20800000 op, 1084.00 ns, 0.0001 ns/op
+OverheadWarmup   5: 20800000 op, 875.00 ns, 0.0000 ns/op
+OverheadWarmup   6: 20800000 op, 1042.00 ns, 0.0001 ns/op
+OverheadWarmup   7: 20800000 op, 1042.00 ns, 0.0001 ns/op
+
+OverheadActual   1: 20800000 op, 1042.00 ns, 0.0001 ns/op
+OverheadActual   2: 20800000 op, 1084.00 ns, 0.0001 ns/op
+OverheadActual   3: 20800000 op, 1292.00 ns, 0.0001 ns/op
+OverheadActual   4: 20800000 op, 1250.00 ns, 0.0001 ns/op
+OverheadActual   5: 20800000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual   6: 20800000 op, 833.00 ns, 0.0000 ns/op
+OverheadActual   7: 20800000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual   8: 20800000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual   9: 20800000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual  10: 20800000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual  11: 20800000 op, 792.00 ns, 0.0000 ns/op
+OverheadActual  12: 20800000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual  13: 20800000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual  14: 20800000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual  15: 20800000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual  16: 20800000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual  17: 20800000 op, 917.00 ns, 0.0000 ns/op
+OverheadActual  18: 20800000 op, 834.00 ns, 0.0000 ns/op
+OverheadActual  19: 20800000 op, 833.00 ns, 0.0000 ns/op
+OverheadActual  20: 20800000 op, 875.00 ns, 0.0000 ns/op
+
+WorkloadWarmup   1: 20800000 op, 938421708.00 ns, 45.1164 ns/op
+WorkloadWarmup   2: 20800000 op, 942839167.00 ns, 45.3288 ns/op
+WorkloadWarmup   3: 20800000 op, 994563958.00 ns, 47.8156 ns/op
+WorkloadWarmup   4: 20800000 op, 966686458.00 ns, 46.4753 ns/op
+WorkloadWarmup   5: 20800000 op, 963585000.00 ns, 46.3262 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 20800000 op, 961324958.00 ns, 46.2175 ns/op
+WorkloadActual   2: 20800000 op, 955099709.00 ns, 45.9183 ns/op
+WorkloadActual   3: 20800000 op, 951288666.00 ns, 45.7350 ns/op
+WorkloadActual   4: 20800000 op, 945719792.00 ns, 45.4673 ns/op
+WorkloadActual   5: 20800000 op, 963247625.00 ns, 46.3100 ns/op
+WorkloadActual   6: 20800000 op, 934121667.00 ns, 44.9097 ns/op
+WorkloadActual   7: 20800000 op, 931846208.00 ns, 44.8003 ns/op
+WorkloadActual   8: 20800000 op, 939349875.00 ns, 45.1611 ns/op
+WorkloadActual   9: 20800000 op, 931099584.00 ns, 44.7644 ns/op
+WorkloadActual  10: 20800000 op, 928392959.00 ns, 44.6343 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 20800000 op, 961324083.00 ns, 46.2175 ns/op
+WorkloadResult   2: 20800000 op, 955098834.00 ns, 45.9182 ns/op
+WorkloadResult   3: 20800000 op, 951287791.00 ns, 45.7350 ns/op
+WorkloadResult   4: 20800000 op, 945718917.00 ns, 45.4673 ns/op
+WorkloadResult   5: 20800000 op, 963246750.00 ns, 46.3099 ns/op
+WorkloadResult   6: 20800000 op, 934120792.00 ns, 44.9097 ns/op
+WorkloadResult   7: 20800000 op, 931845333.00 ns, 44.8003 ns/op
+WorkloadResult   8: 20800000 op, 939349000.00 ns, 45.1610 ns/op
+WorkloadResult   9: 20800000 op, 931098709.00 ns, 44.7644 ns/op
+WorkloadResult  10: 20800000 op, 928392084.00 ns, 44.6342 ns/op
+// GC:  100 50 0 840093696 20800000
+// Threading:  53248 8049 20800000
+
+// AfterAll
+// Benchmark Process 20295 has exited with code 0.
+// Launch: 3 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"ShardedMap\", Load: Uniform, Clients: 256)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 5 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 98833.00 ns, 0.9883 ns/op
+WorkloadJitting  1: 100000 op, 7761000.00 ns, 77.6100 ns/op
+
+OverheadJitting  2: 1600000 op, 159792.00 ns, 0.0999 ns/op
+WorkloadJitting  2: 1600000 op, 78081834.00 ns, 48.8011 ns/op
+
+WorkloadPilot    1: 1600000 op, 84796875.00 ns, 52.9980 ns/op
+WorkloadPilot    2: 19200000 op, 966832750.00 ns, 50.3559 ns/op
+WorkloadPilot    3: 20800000 op, 927267375.00 ns, 44.5802 ns/op
+WorkloadPilot    4: 22400000 op, 1019193125.00 ns, 45.4997 ns/op
+
+OverheadWarmup   1: 22400000 op, 2000.00 ns, 0.0001 ns/op
+OverheadWarmup   2: 22400000 op, 1083.00 ns, 0.0000 ns/op
+OverheadWarmup   3: 22400000 op, 917.00 ns, 0.0000 ns/op
+OverheadWarmup   4: 22400000 op, 958.00 ns, 0.0000 ns/op
+OverheadWarmup   5: 22400000 op, 959.00 ns, 0.0000 ns/op
+OverheadWarmup   6: 22400000 op, 1000.00 ns, 0.0000 ns/op
+OverheadWarmup   7: 22400000 op, 1000.00 ns, 0.0000 ns/op
+OverheadWarmup   8: 22400000 op, 958.00 ns, 0.0000 ns/op
+OverheadWarmup   9: 22400000 op, 1000.00 ns, 0.0000 ns/op
+
+OverheadActual   1: 22400000 op, 1042.00 ns, 0.0000 ns/op
+OverheadActual   2: 22400000 op, 959.00 ns, 0.0000 ns/op
+OverheadActual   3: 22400000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual   4: 22400000 op, 958.00 ns, 0.0000 ns/op
+OverheadActual   5: 22400000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual   6: 22400000 op, 916.00 ns, 0.0000 ns/op
+OverheadActual   7: 22400000 op, 958.00 ns, 0.0000 ns/op
+OverheadActual   8: 22400000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual   9: 22400000 op, 958.00 ns, 0.0000 ns/op
+OverheadActual  10: 22400000 op, 917.00 ns, 0.0000 ns/op
+OverheadActual  11: 22400000 op, 1125.00 ns, 0.0001 ns/op
+OverheadActual  12: 22400000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual  13: 22400000 op, 1041.00 ns, 0.0000 ns/op
+OverheadActual  14: 22400000 op, 1333.00 ns, 0.0001 ns/op
+OverheadActual  15: 22400000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual  16: 22400000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual  17: 22400000 op, 916.00 ns, 0.0000 ns/op
+OverheadActual  18: 22400000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual  19: 22400000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual  20: 22400000 op, 917.00 ns, 0.0000 ns/op
+
+WorkloadWarmup   1: 22400000 op, 989922625.00 ns, 44.1930 ns/op
+WorkloadWarmup   2: 22400000 op, 995666500.00 ns, 44.4494 ns/op
+WorkloadWarmup   3: 22400000 op, 1069414958.00 ns, 47.7417 ns/op
+WorkloadWarmup   4: 22400000 op, 1013428542.00 ns, 45.2423 ns/op
+WorkloadWarmup   5: 22400000 op, 1007179292.00 ns, 44.9634 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 22400000 op, 1014266417.00 ns, 45.2798 ns/op
+WorkloadActual   2: 22400000 op, 1001977583.00 ns, 44.7311 ns/op
+WorkloadActual   3: 22400000 op, 1000765417.00 ns, 44.6770 ns/op
+WorkloadActual   4: 22400000 op, 1009937583.00 ns, 45.0865 ns/op
+WorkloadActual   5: 22400000 op, 1001754292.00 ns, 44.7212 ns/op
+WorkloadActual   6: 22400000 op, 1005666833.00 ns, 44.8958 ns/op
+WorkloadActual   7: 22400000 op, 997490375.00 ns, 44.5308 ns/op
+WorkloadActual   8: 22400000 op, 993507125.00 ns, 44.3530 ns/op
+WorkloadActual   9: 22400000 op, 1029364750.00 ns, 45.9538 ns/op
+WorkloadActual  10: 22400000 op, 1017508667.00 ns, 45.4245 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 22400000 op, 1014265437.50 ns, 45.2797 ns/op
+WorkloadResult   2: 22400000 op, 1001976603.50 ns, 44.7311 ns/op
+WorkloadResult   3: 22400000 op, 1000764437.50 ns, 44.6770 ns/op
+WorkloadResult   4: 22400000 op, 1009936603.50 ns, 45.0865 ns/op
+WorkloadResult   5: 22400000 op, 1001753312.50 ns, 44.7211 ns/op
+WorkloadResult   6: 22400000 op, 1005665853.50 ns, 44.8958 ns/op
+WorkloadResult   7: 22400000 op, 997489395.50 ns, 44.5308 ns/op
+WorkloadResult   8: 22400000 op, 993506145.50 ns, 44.3530 ns/op
+WorkloadResult   9: 22400000 op, 1029363770.50 ns, 45.9537 ns/op
+WorkloadResult  10: 22400000 op, 1017507687.50 ns, 45.4245 ns/op
+// GC:  108 53 0 904716288 22400000
+// Threading:  57344 9478 22400000
+
+// AfterAll
+// Benchmark Process 20299 has exited with code 0.
+
+Mean = 45.148 ns, StdErr = 0.096 ns (0.21%), N = 28, StdDev = 0.508 ns
+Min = 44.353 ns, Q1 = 44.763 ns, Median = 45.050 ns, Q3 = 45.435 ns, Max = 46.310 ns
+IQR = 0.672 ns, LowerFence = 43.755 ns, UpperFence = 46.443 ns
+ConfidenceInterval = [44.794 ns; 45.503 ns] (CI 99.9%), Margin = 0.354 ns (0.79% of Mean)
+Skewness = 0.73, Kurtosis = 2.6, MValue = 2
+
+// ** Remained 2 (25.0%) benchmark(s) to run. Estimated finish 2026-11-28 21:43 (0h 1m from now) **
+// **************************
+// Benchmark: KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=ShardedMap, Load=HotKeys, Clients=4]
+// *** Execute ***
+// Launch: 1 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"ShardedMap\", Load: HotKeys, Clients: 4)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 6 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 75292.00 ns, 0.7529 ns/op
+WorkloadJitting  1: 100000 op, 7982250.00 ns, 79.8225 ns/op
+
+OverheadJitting  2: 1600000 op, 167167.00 ns, 0.1045 ns/op
+WorkloadJitting  2: 1600000 op, 76563709.00 ns, 47.8523 ns/op
+
+WorkloadPilot    1: 1600000 op, 77064750.00 ns, 48.1655 ns/op
+WorkloadPilot    2: 20800000 op, 1035270583.00 ns, 49.7726 ns/op
+
+OverheadWarmup   1: 20800000 op, 2125.00 ns, 0.0001 ns/op
+OverheadWarmup   2: 20800000 op, 917.00 ns, 0.0000 ns/op
+OverheadWarmup   3: 20800000 op, 792.00 ns, 0.0000 ns/op
+OverheadWarmup   4: 20800000 op, 834.00 ns, 0.0000 ns/op
+OverheadWarmup   5: 20800000 op, 667.00 ns, 0.0000 ns/op
+OverheadWarmup   6: 20800000 op, 833.00 ns, 0.0000 ns/op
+OverheadWarmup   7: 20800000 op, 792.00 ns, 0.0000 ns/op
+
+OverheadActual   1: 20800000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual   2: 20800000 op, 833.00 ns, 0.0000 ns/op
+OverheadActual   3: 20800000 op, 708.00 ns, 0.0000 ns/op
+OverheadActual   4: 20800000 op, 834.00 ns, 0.0000 ns/op
+OverheadActual   5: 20800000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual   6: 20800000 op, 1084.00 ns, 0.0001 ns/op
+OverheadActual   7: 20800000 op, 667.00 ns, 0.0000 ns/op
+OverheadActual   8: 20800000 op, 833.00 ns, 0.0000 ns/op
+OverheadActual   9: 20800000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual  10: 20800000 op, 834.00 ns, 0.0000 ns/op
+OverheadActual  11: 20800000 op, 708.00 ns, 0.0000 ns/op
+OverheadActual  12: 20800000 op, 833.00 ns, 0.0000 ns/op
+OverheadActual  13: 20800000 op, 750.00 ns, 0.0000 ns/op
+OverheadActual  14: 20800000 op, 833.00 ns, 0.0000 ns/op
+OverheadActual  15: 20800000 op, 833.00 ns, 0.0000 ns/op
+OverheadActual  16: 20800000 op, 833.00 ns, 0.0000 ns/op
+OverheadActual  17: 20800000 op, 750.00 ns, 0.0000 ns/op
+OverheadActual  18: 20800000 op, 667.00 ns, 0.0000 ns/op
+OverheadActual  19: 20800000 op, 792.00 ns, 0.0000 ns/op
+OverheadActual  20: 20800000 op, 833.00 ns, 0.0000 ns/op
+
+WorkloadWarmup   1: 20800000 op, 1010974125.00 ns, 48.6045 ns/op
+WorkloadWarmup   2: 20800000 op, 996694250.00 ns, 47.9180 ns/op
+WorkloadWarmup   3: 20800000 op, 1023147750.00 ns, 49.1898 ns/op
+WorkloadWarmup   4: 20800000 op, 1040332625.00 ns, 50.0160 ns/op
+WorkloadWarmup   5: 20800000 op, 1048077958.00 ns, 50.3884 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 20800000 op, 1015853542.00 ns, 48.8391 ns/op
+WorkloadActual   2: 20800000 op, 1007260916.00 ns, 48.4260 ns/op
+WorkloadActual   3: 20800000 op, 1006946209.00 ns, 48.4109 ns/op
+WorkloadActual   4: 20800000 op, 1009076000.00 ns, 48.5133 ns/op
+WorkloadActual   5: 20800000 op, 1008558708.00 ns, 48.4884 ns/op
+WorkloadActual   6: 20800000 op, 1007381125.00 ns, 48.4318 ns/op
+WorkloadActual   7: 20800000 op, 1007497125.00 ns, 48.4374 ns/op
+WorkloadActual   8: 20800000 op, 1010145250.00 ns, 48.5647 ns/op
+WorkloadActual   9: 20800000 op, 1008801833.00 ns, 48.5001 ns/op
+WorkloadActual  10: 20800000 op, 1014867125.00 ns, 48.7917 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 20800000 op, 1007260083.00 ns, 48.4260 ns/op
+WorkloadResult   2: 20800000 op, 1006945376.00 ns, 48.4108 ns/op
+WorkloadResult   3: 20800000 op, 1009075167.00 ns, 48.5132 ns/op
+WorkloadResult   4: 20800000 op, 1008557875.00 ns, 48.4884 ns/op
+WorkloadResult   5: 20800000 op, 1007380292.00 ns, 48.4317 ns/op
+WorkloadResult   6: 20800000 op, 1007496292.00 ns, 48.4373 ns/op
+WorkloadResult   7: 20800000 op, 1010144417.00 ns, 48.5646 ns/op
+WorkloadResult   8: 20800000 op, 1008801000.00 ns, 48.5000 ns/op
+// GC:  99 0 0 832199680 20800000
+// Threading:  832 406 20800000
+
+// AfterAll
+// Benchmark Process 20304 has exited with code 0.
+// Launch: 2 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"ShardedMap\", Load: HotKeys, Clients: 4)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 6 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 75042.00 ns, 0.7504 ns/op
+WorkloadJitting  1: 100000 op, 8125292.00 ns, 81.2529 ns/op
+
+OverheadJitting  2: 1600000 op, 169125.00 ns, 0.1057 ns/op
+WorkloadJitting  2: 1600000 op, 75652958.00 ns, 47.2831 ns/op
+
+WorkloadPilot    1: 1600000 op, 76844250.00 ns, 48.0277 ns/op
+WorkloadPilot    2: 20800000 op, 1144530250.00 ns, 55.0255 ns/op
+WorkloadPilot    3: 19200000 op, 968586417.00 ns, 50.4472 ns/op
+WorkloadPilot    4: 20800000 op, 952658750.00 ns, 45.8009 ns/op
+WorkloadPilot    5: 22400000 op, 1053876667.00 ns, 47.0481 ns/op
+
+OverheadWarmup   1: 22400000 op, 1916.00 ns, 0.0001 ns/op
+OverheadWarmup   2: 22400000 op, 958.00 ns, 0.0000 ns/op
+OverheadWarmup   3: 22400000 op, 708.00 ns, 0.0000 ns/op
+OverheadWarmup   4: 22400000 op, 708.00 ns, 0.0000 ns/op
+OverheadWarmup   5: 22400000 op, 1208.00 ns, 0.0001 ns/op
+OverheadWarmup   6: 22400000 op, 875.00 ns, 0.0000 ns/op
+OverheadWarmup   7: 22400000 op, 875.00 ns, 0.0000 ns/op
+
+OverheadActual   1: 22400000 op, 834.00 ns, 0.0000 ns/op
+OverheadActual   2: 22400000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual   3: 22400000 op, 791.00 ns, 0.0000 ns/op
+OverheadActual   4: 22400000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual   5: 22400000 op, 750.00 ns, 0.0000 ns/op
+OverheadActual   6: 22400000 op, 750.00 ns, 0.0000 ns/op
+OverheadActual   7: 22400000 op, 791.00 ns, 0.0000 ns/op
+OverheadActual   8: 22400000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual   9: 22400000 op, 833.00 ns, 0.0000 ns/op
+OverheadActual  10: 22400000 op, 1000.00 ns, 0.0000 ns/op
+OverheadActual  11: 22400000 op, 916.00 ns, 0.0000 ns/op
+OverheadActual  12: 22400000 op, 709.00 ns, 0.0000 ns/op
+OverheadActual  13: 22400000 op, 1166.00 ns, 0.0001 ns/op
+OverheadActual  14: 22400000 op, 833.00 ns, 0.0000 ns/op
+OverheadActual  15: 22400000 op, 792.00 ns, 0.0000 ns/op
+OverheadActual  16: 22400000 op, 833.00 ns, 0.0000 ns/op
+OverheadActual  17: 22400000 op, 834.00 ns, 0.0000 ns/op
+OverheadActual  18: 22400000 op, 750.00 ns, 0.0000 ns/op
+OverheadActual  19: 22400000 op, 834.00 ns, 0.0000 ns/op
+OverheadActual  20: 22400000 op, 833.00 ns, 0.0000 ns/op
+
+WorkloadWarmup   1: 22400000 op, 1031147333.00 ns, 46.0334 ns/op
+WorkloadWarmup   2: 22400000 op, 1080696583.00 ns, 48.2454 ns/op
+WorkloadWarmup   3: 22400000 op, 1059966000.00 ns, 47.3199 ns/op
+WorkloadWarmup   4: 22400000 op, 1065498959.00 ns, 47.5669 ns/op
+WorkloadWarmup   5: 22400000 op, 1189990416.00 ns, 53.1246 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 22400000 op, 1119695083.00 ns, 49.9864 ns/op
+WorkloadActual   2: 22400000 op, 1041230125.00 ns, 46.4835 ns/op
+WorkloadActual   3: 22400000 op, 1046307958.00 ns, 46.7102 ns/op
+WorkloadActual   4: 22400000 op, 1034780291.00 ns, 46.1955 ns/op
+WorkloadActual   5: 22400000 op, 1042408333.00 ns, 46.5361 ns/op
+WorkloadActual   6: 22400000 op, 1041863958.00 ns, 46.5118 ns/op
+WorkloadActual   7: 22400000 op, 1042162209.00 ns, 46.5251 ns/op
+WorkloadActual   8: 22400000 op, 1085955167.00 ns, 48.4801 ns/op
+WorkloadActual   9: 22400000 op, 1042086625.00 ns, 46.5217 ns/op
+WorkloadActual  10: 22400000 op, 1035052750.00 ns, 46.2077 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 22400000 op, 1041229292.00 ns, 46.4835 ns/op
+WorkloadResult   2: 22400000 op, 1046307125.00 ns, 46.7101 ns/op
+WorkloadResult   3: 22400000 op, 1034779458.00 ns, 46.1955 ns/op
+WorkloadResult   4: 22400000 op, 1042407500.00 ns, 46.5360 ns/op
+WorkloadResult   5: 22400000 op, 1041863125.00 ns, 46.5117 ns/op
+WorkloadResult   6: 22400000 op, 1042161376.00 ns, 46.5251 ns/op
+WorkloadResult   7: 22400000 op, 1042085792.00 ns, 46.5217 ns/op
+WorkloadResult   8: 22400000 op, 1035051917.00 ns, 46.2077 ns/op
+// GC:  107 0 0 896215040 22400000
+// Threading:  896 388 22400000
+
+// AfterAll
+// Benchmark Process 20308 has exited with code 0.
+// Launch: 3 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"ShardedMap\", Load: HotKeys, Clients: 4)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 6 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 88125.00 ns, 0.8813 ns/op
+WorkloadJitting  1: 100000 op, 8083666.00 ns, 80.8367 ns/op
+
+OverheadJitting  2: 1600000 op, 146042.00 ns, 0.0913 ns/op
+WorkloadJitting  2: 1600000 op, 77879459.00 ns, 48.6747 ns/op
+
+WorkloadPilot    1: 1600000 op, 76969375.00 ns, 48.1059 ns/op
+WorkloadPilot    2: 20800000 op, 1017256042.00 ns, 48.9065 ns/op
+
+OverheadWarmup   1: 20800000 op, 2083.00 ns, 0.0001 ns/op
+OverheadWarmup   2: 20800000 op, 958.00 ns, 0.0000 ns/op
+OverheadWarmup   3: 20800000 op, 1125.00 ns, 0.0001 ns/op
+OverheadWarmup   4: 20800000 op, 834.00 ns, 0.0000 ns/op
+OverheadWarmup   5: 20800000 op, 834.00 ns, 0.0000 ns/op
+OverheadWarmup   6: 20800000 op, 708.00 ns, 0.0000 ns/op
+
+OverheadActual   1: 20800000 op, 792.00 ns, 0.0000 ns/op
+OverheadActual   2: 20800000 op, 750.00 ns, 0.0000 ns/op
+OverheadActual   3: 20800000 op, 792.00 ns, 0.0000 ns/op
+OverheadActual   4: 20800000 op, 708.00 ns, 0.0000 ns/op
+OverheadActual   5: 20800000 op, 833.00 ns, 0.0000 ns/op
+OverheadActual   6: 20800000 op, 792.00 ns, 0.0000 ns/op
+OverheadActual   7: 20800000 op, 791.00 ns, 0.0000 ns/op
+OverheadActual   8: 20800000 op, 875.00 ns, 0.0000 ns/op
+OverheadActual   9: 20800000 op, 833.00 ns, 0.0000 ns/op
+OverheadActual  10: 20800000 op, 792.00 ns, 0.0000 ns/op
+OverheadActual  11: 20800000 op, 792.00 ns, 0.0000 ns/op
+OverheadActual  12: 20800000 op, 792.00 ns, 0.0000 ns/op
+OverheadActual  13: 20800000 op, 833.00 ns, 0.0000 ns/op
+OverheadActual  14: 20800000 op, 791.00 ns, 0.0000 ns/op
+OverheadActual  15: 20800000 op, 750.00 ns, 0.0000 ns/op
+
+WorkloadWarmup   1: 20800000 op, 992637291.00 ns, 47.7229 ns/op
+WorkloadWarmup   2: 20800000 op, 989863625.00 ns, 47.5896 ns/op
+WorkloadWarmup   3: 20800000 op, 990555459.00 ns, 47.6229 ns/op
+WorkloadWarmup   4: 20800000 op, 1005743458.00 ns, 48.3531 ns/op
+WorkloadWarmup   5: 20800000 op, 1022093833.00 ns, 49.1391 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 20800000 op, 1015993583.00 ns, 48.8458 ns/op
+WorkloadActual   2: 20800000 op, 1005470791.00 ns, 48.3399 ns/op
+WorkloadActual   3: 20800000 op, 1009290416.00 ns, 48.5236 ns/op
+WorkloadActual   4: 20800000 op, 1012364625.00 ns, 48.6714 ns/op
+WorkloadActual   5: 20800000 op, 1007745875.00 ns, 48.4493 ns/op
+WorkloadActual   6: 20800000 op, 998945167.00 ns, 48.0262 ns/op
+WorkloadActual   7: 20800000 op, 1019219000.00 ns, 49.0009 ns/op
+WorkloadActual   8: 20800000 op, 1003004916.00 ns, 48.2214 ns/op
+WorkloadActual   9: 20800000 op, 1003370875.00 ns, 48.2390 ns/op
+WorkloadActual  10: 20800000 op, 1004867166.00 ns, 48.3109 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 20800000 op, 1015992791.00 ns, 48.8458 ns/op
+WorkloadResult   2: 20800000 op, 1005469999.00 ns, 48.3399 ns/op
+WorkloadResult   3: 20800000 op, 1009289624.00 ns, 48.5235 ns/op
+WorkloadResult   4: 20800000 op, 1012363833.00 ns, 48.6713 ns/op
+WorkloadResult   5: 20800000 op, 1007745083.00 ns, 48.4493 ns/op
+WorkloadResult   6: 20800000 op, 998944375.00 ns, 48.0262 ns/op
+WorkloadResult   7: 20800000 op, 1019218208.00 ns, 49.0009 ns/op
+WorkloadResult   8: 20800000 op, 1003004124.00 ns, 48.2214 ns/op
+WorkloadResult   9: 20800000 op, 1003370083.00 ns, 48.2389 ns/op
+WorkloadResult  10: 20800000 op, 1004866374.00 ns, 48.3109 ns/op
+// GC:  99 0 0 832199680 20800000
+// Threading:  832 331 20800000
+
+// AfterAll
+// Benchmark Process 20323 has exited with code 0.
+
+Mean = 47.850 ns, StdErr = 0.189 ns (0.40%), N = 26, StdDev = 0.966 ns
+Min = 46.196 ns, Q1 = 46.580 ns, Median = 48.375 ns, Q3 = 48.497 ns, Max = 49.001 ns
+IQR = 1.918 ns, LowerFence = 43.703 ns, UpperFence = 51.373 ns
+ConfidenceInterval = [47.144 ns; 48.555 ns] (CI 99.9%), Margin = 0.706 ns (1.47% of Mean)
+Skewness = -0.7, Kurtosis = 1.64, MValue = 2
+
+// ** Remained 1 (12.5%) benchmark(s) to run. Estimated finish 2026-11-28 21:43 (0h 0m from now) **
+// **************************
+// Benchmark: KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=ShardedMap, Load=HotKeys, Clients=256]
+// *** Execute ***
+// Launch: 1 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"ShardedMap\", Load: HotKeys, Clients: 256)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 7 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 92917.00 ns, 0.9292 ns/op
+WorkloadJitting  1: 100000 op, 9311542.00 ns, 93.1154 ns/op
+
+OverheadJitting  2: 1600000 op, 143000.00 ns, 0.0894 ns/op
+WorkloadJitting  2: 1600000 op, 116134416.00 ns, 72.5840 ns/op
+
+WorkloadPilot    1: 1600000 op, 132320208.00 ns, 82.7001 ns/op
+WorkloadPilot    2: 12800000 op, 1052697625.00 ns, 82.2420 ns/op
+
+OverheadWarmup   1: 12800000 op, 2125.00 ns, 0.0002 ns/op
+OverheadWarmup   2: 12800000 op, 833.00 ns, 0.0001 ns/op
+OverheadWarmup   3: 12800000 op, 583.00 ns, 0.0000 ns/op
+OverheadWarmup   4: 12800000 op, 583.00 ns, 0.0000 ns/op
+OverheadWarmup   5: 12800000 op, 625.00 ns, 0.0000 ns/op
+OverheadWarmup   6: 12800000 op, 625.00 ns, 0.0000 ns/op
+OverheadWarmup   7: 12800000 op, 625.00 ns, 0.0000 ns/op
+
+OverheadActual   1: 12800000 op, 625.00 ns, 0.0000 ns/op
+OverheadActual   2: 12800000 op, 459.00 ns, 0.0000 ns/op
+OverheadActual   3: 12800000 op, 625.00 ns, 0.0000 ns/op
+OverheadActual   4: 12800000 op, 625.00 ns, 0.0000 ns/op
+OverheadActual   5: 12800000 op, 625.00 ns, 0.0000 ns/op
+OverheadActual   6: 12800000 op, 625.00 ns, 0.0000 ns/op
+OverheadActual   7: 12800000 op, 625.00 ns, 0.0000 ns/op
+OverheadActual   8: 12800000 op, 667.00 ns, 0.0001 ns/op
+OverheadActual   9: 12800000 op, 458.00 ns, 0.0000 ns/op
+OverheadActual  10: 12800000 op, 625.00 ns, 0.0000 ns/op
+OverheadActual  11: 12800000 op, 584.00 ns, 0.0000 ns/op
+OverheadActual  12: 12800000 op, 583.00 ns, 0.0000 ns/op
+OverheadActual  13: 12800000 op, 583.00 ns, 0.0000 ns/op
+OverheadActual  14: 12800000 op, 583.00 ns, 0.0000 ns/op
+OverheadActual  15: 12800000 op, 583.00 ns, 0.0000 ns/op
+OverheadActual  16: 12800000 op, 542.00 ns, 0.0000 ns/op
+OverheadActual  17: 12800000 op, 625.00 ns, 0.0000 ns/op
+OverheadActual  18: 12800000 op, 625.00 ns, 0.0000 ns/op
+OverheadActual  19: 12800000 op, 875.00 ns, 0.0001 ns/op
+OverheadActual  20: 12800000 op, 541.00 ns, 0.0000 ns/op
+
+WorkloadWarmup   1: 12800000 op, 965873041.00 ns, 75.4588 ns/op
+WorkloadWarmup   2: 12800000 op, 961672916.00 ns, 75.1307 ns/op
+WorkloadWarmup   3: 12800000 op, 968159459.00 ns, 75.6375 ns/op
+WorkloadWarmup   4: 12800000 op, 970786708.00 ns, 75.8427 ns/op
+WorkloadWarmup   5: 12800000 op, 973856500.00 ns, 76.0825 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 12800000 op, 978570375.00 ns, 76.4508 ns/op
+WorkloadActual   2: 12800000 op, 973617041.00 ns, 76.0638 ns/op
+WorkloadActual   3: 12800000 op, 962476167.00 ns, 75.1935 ns/op
+WorkloadActual   4: 12800000 op, 963662209.00 ns, 75.2861 ns/op
+WorkloadActual   5: 12800000 op, 979756875.00 ns, 76.5435 ns/op
+WorkloadActual   6: 12800000 op, 967882209.00 ns, 75.6158 ns/op
+WorkloadActual   7: 12800000 op, 972553250.00 ns, 75.9807 ns/op
+WorkloadActual   8: 12800000 op, 969954375.00 ns, 75.7777 ns/op
+WorkloadActual   9: 12800000 op, 968876833.00 ns, 75.6935 ns/op
+WorkloadActual  10: 12800000 op, 977757750.00 ns, 76.3873 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 12800000 op, 978569750.00 ns, 76.4508 ns/op
+WorkloadResult   2: 12800000 op, 973616416.00 ns, 76.0638 ns/op
+WorkloadResult   3: 12800000 op, 962475542.00 ns, 75.1934 ns/op
+WorkloadResult   4: 12800000 op, 963661584.00 ns, 75.2861 ns/op
+WorkloadResult   5: 12800000 op, 979756250.00 ns, 76.5435 ns/op
+WorkloadResult   6: 12800000 op, 967881584.00 ns, 75.6157 ns/op
+WorkloadResult   7: 12800000 op, 972552625.00 ns, 75.9807 ns/op
+WorkloadResult   8: 12800000 op, 969953750.00 ns, 75.7776 ns/op
+WorkloadResult   9: 12800000 op, 968876208.00 ns, 75.6935 ns/op
+WorkloadResult  10: 12800000 op, 977757125.00 ns, 76.3873 ns/op
+// GC:  62 6 0 516980736 12800000
+// Threading:  32768 20553 12800000
+
+// AfterAll
+// Benchmark Process 20328 has exited with code 0.
+// Launch: 2 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"ShardedMap\", Load: HotKeys, Clients: 256)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 7 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 92125.00 ns, 0.9213 ns/op
+WorkloadJitting  1: 100000 op, 9356167.00 ns, 93.5617 ns/op
+
+OverheadJitting  2: 1600000 op, 129292.00 ns, 0.0808 ns/op
+WorkloadJitting  2: 1600000 op, 115615834.00 ns, 72.2599 ns/op
+
+WorkloadPilot    1: 1600000 op, 124015417.00 ns, 77.5096 ns/op
+WorkloadPilot    2: 14400000 op, 1157319541.00 ns, 80.3694 ns/op
+WorkloadPilot    3: 12800000 op, 988144000.00 ns, 77.1988 ns/op
+WorkloadPilot    4: 14400000 op, 1091675834.00 ns, 75.8108 ns/op
+
+OverheadWarmup   1: 14400000 op, 1917.00 ns, 0.0001 ns/op
+OverheadWarmup   2: 14400000 op, 1083.00 ns, 0.0001 ns/op
+OverheadWarmup   3: 14400000 op, 750.00 ns, 0.0001 ns/op
+OverheadWarmup   4: 14400000 op, 708.00 ns, 0.0000 ns/op
+OverheadWarmup   5: 14400000 op, 958.00 ns, 0.0001 ns/op
+OverheadWarmup   6: 14400000 op, 1041.00 ns, 0.0001 ns/op
+OverheadWarmup   7: 14400000 op, 833.00 ns, 0.0001 ns/op
+OverheadWarmup   8: 14400000 op, 667.00 ns, 0.0000 ns/op
+OverheadWarmup   9: 14400000 op, 667.00 ns, 0.0000 ns/op
+OverheadWarmup  10: 14400000 op, 959.00 ns, 0.0001 ns/op
+
+OverheadActual   1: 14400000 op, 667.00 ns, 0.0000 ns/op
+OverheadActual   2: 14400000 op, 1250.00 ns, 0.0001 ns/op
+OverheadActual   3: 14400000 op, 708.00 ns, 0.0000 ns/op
+OverheadActual   4: 14400000 op, 625.00 ns, 0.0000 ns/op
+OverheadActual   5: 14400000 op, 708.00 ns, 0.0000 ns/op
+OverheadActual   6: 14400000 op, 917.00 ns, 0.0001 ns/op
+OverheadActual   7: 14400000 op, 666.00 ns, 0.0000 ns/op
+OverheadActual   8: 14400000 op, 625.00 ns, 0.0000 ns/op
+OverheadActual   9: 14400000 op, 750.00 ns, 0.0001 ns/op
+OverheadActual  10: 14400000 op, 625.00 ns, 0.0000 ns/op
+OverheadActual  11: 14400000 op, 750.00 ns, 0.0001 ns/op
+OverheadActual  12: 14400000 op, 583.00 ns, 0.0000 ns/op
+OverheadActual  13: 14400000 op, 542.00 ns, 0.0000 ns/op
+OverheadActual  14: 14400000 op, 584.00 ns, 0.0000 ns/op
+OverheadActual  15: 14400000 op, 542.00 ns, 0.0000 ns/op
+OverheadActual  16: 14400000 op, 459.00 ns, 0.0000 ns/op
+OverheadActual  17: 14400000 op, 542.00 ns, 0.0000 ns/op
+OverheadActual  18: 14400000 op, 625.00 ns, 0.0000 ns/op
+OverheadActual  19: 14400000 op, 625.00 ns, 0.0000 ns/op
+OverheadActual  20: 14400000 op, 625.00 ns, 0.0000 ns/op
+
+WorkloadWarmup   1: 14400000 op, 1097105750.00 ns, 76.1879 ns/op
+WorkloadWarmup   2: 14400000 op, 1105885584.00 ns, 76.7976 ns/op
+WorkloadWarmup   3: 14400000 op, 1096659708.00 ns, 76.1569 ns/op
+WorkloadWarmup   4: 14400000 op, 1092723958.00 ns, 75.8836 ns/op
+WorkloadWarmup   5: 14400000 op, 1095145125.00 ns, 76.0517 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 14400000 op, 1104333084.00 ns, 76.6898 ns/op
+WorkloadActual   2: 14400000 op, 1093562750.00 ns, 75.9419 ns/op
+WorkloadActual   3: 14400000 op, 1100348916.00 ns, 76.4131 ns/op
+WorkloadActual   4: 14400000 op, 1109288333.00 ns, 77.0339 ns/op
+WorkloadActual   5: 14400000 op, 1103343208.00 ns, 76.6211 ns/op
+WorkloadActual   6: 14400000 op, 1097998833.00 ns, 76.2499 ns/op
+WorkloadActual   7: 14400000 op, 1098089125.00 ns, 76.2562 ns/op
+WorkloadActual   8: 14400000 op, 1094192167.00 ns, 75.9856 ns/op
+WorkloadActual   9: 14400000 op, 1097819959.00 ns, 76.2375 ns/op
+WorkloadActual  10: 14400000 op, 1096478541.00 ns, 76.1443 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 14400000 op, 1104332459.00 ns, 76.6898 ns/op
+WorkloadResult   2: 14400000 op, 1093562125.00 ns, 75.9418 ns/op
+WorkloadResult   3: 14400000 op, 1100348291.00 ns, 76.4131 ns/op
+WorkloadResult   4: 14400000 op, 1109287708.00 ns, 77.0339 ns/op
+WorkloadResult   5: 14400000 op, 1103342583.00 ns, 76.6210 ns/op
+WorkloadResult   6: 14400000 op, 1097998208.00 ns, 76.2499 ns/op
+WorkloadResult   7: 14400000 op, 1098088500.00 ns, 76.2561 ns/op
+WorkloadResult   8: 14400000 op, 1094191542.00 ns, 75.9855 ns/op
+WorkloadResult   9: 14400000 op, 1097819334.00 ns, 76.2375 ns/op
+WorkloadResult  10: 14400000 op, 1096477916.00 ns, 76.1443 ns/op
+// GC:  69 7 0 581603328 14400000
+// Threading:  36864 23606 14400000
+
+// AfterAll
+// Benchmark Process 20332 has exited with code 0.
+// Launch: 3 / 3
+// Execute: dotnet Aster.Benchmarks-Job-LPFAQU-1.dll --anonymousPipes 133 134 --benchmarkName "Aster.Benchmarks.KvBenchmark.Run(Store: \"ShardedMap\", Load: HotKeys, Clients: 256)" --job "EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5" --benchmarkId 7 in /Users/ernestsarfo/Desktop/workflow/aster/bench/Aster.Benchmarks/bin/Release/net10.0/Aster.Benchmarks-Job-LPFAQU-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-LWJZFM(IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5)
+
+OverheadJitting  1: 100000 op, 80625.00 ns, 0.8063 ns/op
+WorkloadJitting  1: 100000 op, 9021833.00 ns, 90.2183 ns/op
+
+OverheadJitting  2: 1600000 op, 144792.00 ns, 0.0905 ns/op
+WorkloadJitting  2: 1600000 op, 116325333.00 ns, 72.7033 ns/op
+
+WorkloadPilot    1: 1600000 op, 126769583.00 ns, 79.2310 ns/op
+WorkloadPilot    2: 12800000 op, 1005229084.00 ns, 78.5335 ns/op
+
+OverheadWarmup   1: 12800000 op, 1750.00 ns, 0.0001 ns/op
+OverheadWarmup   2: 12800000 op, 708.00 ns, 0.0001 ns/op
+OverheadWarmup   3: 12800000 op, 625.00 ns, 0.0000 ns/op
+OverheadWarmup   4: 12800000 op, 542.00 ns, 0.0000 ns/op
+OverheadWarmup   5: 12800000 op, 500.00 ns, 0.0000 ns/op
+OverheadWarmup   6: 12800000 op, 458.00 ns, 0.0000 ns/op
+OverheadWarmup   7: 12800000 op, 541.00 ns, 0.0000 ns/op
+OverheadWarmup   8: 12800000 op, 458.00 ns, 0.0000 ns/op
+OverheadWarmup   9: 12800000 op, 584.00 ns, 0.0000 ns/op
+OverheadWarmup  10: 12800000 op, 708.00 ns, 0.0001 ns/op
+
+OverheadActual   1: 12800000 op, 667.00 ns, 0.0001 ns/op
+OverheadActual   2: 12800000 op, 625.00 ns, 0.0000 ns/op
+OverheadActual   3: 12800000 op, 583.00 ns, 0.0000 ns/op
+OverheadActual   4: 12800000 op, 584.00 ns, 0.0000 ns/op
+OverheadActual   5: 12800000 op, 625.00 ns, 0.0000 ns/op
+OverheadActual   6: 12800000 op, 542.00 ns, 0.0000 ns/op
+OverheadActual   7: 12800000 op, 625.00 ns, 0.0000 ns/op
+OverheadActual   8: 12800000 op, 458.00 ns, 0.0000 ns/op
+OverheadActual   9: 12800000 op, 583.00 ns, 0.0000 ns/op
+OverheadActual  10: 12800000 op, 583.00 ns, 0.0000 ns/op
+OverheadActual  11: 12800000 op, 541.00 ns, 0.0000 ns/op
+OverheadActual  12: 12800000 op, 500.00 ns, 0.0000 ns/op
+OverheadActual  13: 12800000 op, 583.00 ns, 0.0000 ns/op
+OverheadActual  14: 12800000 op, 584.00 ns, 0.0000 ns/op
+OverheadActual  15: 12800000 op, 458.00 ns, 0.0000 ns/op
+OverheadActual  16: 12800000 op, 583.00 ns, 0.0000 ns/op
+OverheadActual  17: 12800000 op, 792.00 ns, 0.0001 ns/op
+OverheadActual  18: 12800000 op, 583.00 ns, 0.0000 ns/op
+OverheadActual  19: 12800000 op, 583.00 ns, 0.0000 ns/op
+OverheadActual  20: 12800000 op, 417.00 ns, 0.0000 ns/op
+
+WorkloadWarmup   1: 12800000 op, 983217458.00 ns, 76.8139 ns/op
+WorkloadWarmup   2: 12800000 op, 971875125.00 ns, 75.9277 ns/op
+WorkloadWarmup   3: 12800000 op, 984498959.00 ns, 76.9140 ns/op
+WorkloadWarmup   4: 12800000 op, 980924542.00 ns, 76.6347 ns/op
+WorkloadWarmup   5: 12800000 op, 975355291.00 ns, 76.1996 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 12800000 op, 979995166.00 ns, 76.5621 ns/op
+WorkloadActual   2: 12800000 op, 992460666.00 ns, 77.5360 ns/op
+WorkloadActual   3: 12800000 op, 981362542.00 ns, 76.6689 ns/op
+WorkloadActual   4: 12800000 op, 984439084.00 ns, 76.9093 ns/op
+WorkloadActual   5: 12800000 op, 994197833.00 ns, 77.6717 ns/op
+WorkloadActual   6: 12800000 op, 984403208.00 ns, 76.9065 ns/op
+WorkloadActual   7: 12800000 op, 978083083.00 ns, 76.4127 ns/op
+WorkloadActual   8: 12800000 op, 985971375.00 ns, 77.0290 ns/op
+WorkloadActual   9: 12800000 op, 978682500.00 ns, 76.4596 ns/op
+WorkloadActual  10: 12800000 op, 983744000.00 ns, 76.8550 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 12800000 op, 979994583.00 ns, 76.5621 ns/op
+WorkloadResult   2: 12800000 op, 992460083.00 ns, 77.5359 ns/op
+WorkloadResult   3: 12800000 op, 981361959.00 ns, 76.6689 ns/op
+WorkloadResult   4: 12800000 op, 984438501.00 ns, 76.9093 ns/op
+WorkloadResult   5: 12800000 op, 984402625.00 ns, 76.9065 ns/op
+WorkloadResult   6: 12800000 op, 978082500.00 ns, 76.4127 ns/op
+WorkloadResult   7: 12800000 op, 985970792.00 ns, 77.0290 ns/op
+WorkloadResult   8: 12800000 op, 978681917.00 ns, 76.4595 ns/op
+WorkloadResult   9: 12800000 op, 983743417.00 ns, 76.8550 ns/op
+// GC:  62 6 0 516980736 12800000
+// Threading:  32768 19811 12800000
+
+// AfterAll
+// Benchmark Process 20337 has exited with code 0.
+
+Mean = 76.342 ns, StdErr = 0.099 ns (0.13%), N = 29, StdDev = 0.534 ns
+Min = 75.193 ns, Q1 = 75.986 ns, Median = 76.413 ns, Q3 = 76.669 ns, Max = 77.536 ns
+IQR = 0.683 ns, LowerFence = 74.960 ns, UpperFence = 77.694 ns
+ConfidenceInterval = [75.977 ns; 76.706 ns] (CI 99.9%), Margin = 0.364 ns (0.48% of Mean)
+Skewness = -0.17, Kurtosis = 2.72, MValue = 2
+
+// ** Remained 0 (0.0%) benchmark(s) to run. Estimated finish 2026-11-28 21:43 (0h 0m from now) **
+// ***** BenchmarkRunner: Finish  *****
+
+// * Export *
+  experiments/results/20261128T213548Z-202769a-exp-014-kv-vs-sharded-map/bdn/results/Aster.Benchmarks.KvBenchmark-report.csv
+  experiments/results/20261128T213548Z-202769a-exp-014-kv-vs-sharded-map/bdn/results/Aster.Benchmarks.KvBenchmark-report-github.md
+  experiments/results/20261128T213548Z-202769a-exp-014-kv-vs-sharded-map/bdn/results/Aster.Benchmarks.KvBenchmark-report.html
+  experiments/results/20261128T213548Z-202769a-exp-014-kv-vs-sharded-map/bdn/results/Aster.Benchmarks.KvBenchmark-report-full-compressed.json
+
+// * Detailed results *
+KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=KvStore, Load=Uniform, Clients=4]
+Runtime = .NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a; GC = Concurrent Workstation
+Mean = 873.821 ns, StdErr = 1.700 ns (0.19%), N = 28, StdDev = 8.995 ns
+Min = 857.539 ns, Q1 = 868.525 ns, Median = 874.283 ns, Q3 = 879.103 ns, Max = 891.935 ns
+IQR = 10.578 ns, LowerFence = 852.659 ns, UpperFence = 894.969 ns
+ConfidenceInterval = [867.549 ns; 880.093 ns] (CI 99.9%), Margin = 6.272 ns (0.72% of Mean)
+Skewness = 0.07, Kurtosis = 2.25, MValue = 2
+-------------------- Histogram --------------------
+[853.651 ns ; 895.823 ns) | @@@@@@@@@@@@@@@@@@@@@@@@@@@@
+---------------------------------------------------
+
+KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=KvStore, Load=Uniform, Clients=256]
+Runtime = .NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a; GC = Concurrent Workstation
+Mean = 713.000 ns, StdErr = 18.023 ns (2.53%), N = 28, StdDev = 95.367 ns
+Min = 565.501 ns, Q1 = 633.081 ns, Median = 704.294 ns, Q3 = 812.623 ns, Max = 854.044 ns
+IQR = 179.541 ns, LowerFence = 363.770 ns, UpperFence = 1,081.934 ns
+ConfidenceInterval = [646.503 ns; 779.496 ns] (CI 99.9%), Margin = 66.496 ns (9.33% of Mean)
+Skewness = 0.06, Kurtosis = 1.57, MValue = 3.8
+-------------------- Histogram --------------------
+[550.740 ns ; 635.644 ns) | @@@@@@@
+[635.644 ns ; 718.085 ns) | @@@@@@@@@@
+[718.085 ns ; 776.010 ns) | @
+[776.010 ns ; 858.451 ns) | @@@@@@@@@@
+---------------------------------------------------
+
+KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=KvStore, Load=HotKeys, Clients=4]
+Runtime = .NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a; GC = Concurrent Workstation
+Mean = 1.837 us, StdErr = 0.014 us (0.76%), N = 30, StdDev = 0.077 us
+Min = 1.702 us, Q1 = 1.786 us, Median = 1.857 us, Q3 = 1.893 us, Max = 1.981 us
+IQR = 0.107 us, LowerFence = 1.625 us, UpperFence = 2.054 us
+ConfidenceInterval = [1.786 us; 1.888 us] (CI 99.9%), Margin = 0.051 us (2.80% of Mean)
+Skewness = -0.17, Kurtosis = 1.9, MValue = 3.17
+-------------------- Histogram --------------------
+[1.669 us ; 1.740 us) | @@@
+[1.740 us ; 1.805 us) | @@@@@@@@@
+[1.805 us ; 1.846 us) | @@
+[1.846 us ; 1.911 us) | @@@@@@@@@@@@
+[1.911 us ; 1.990 us) | @@@@
+---------------------------------------------------
+
+KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=KvStore, Load=HotKeys, Clients=256]
+Runtime = .NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a; GC = Concurrent Workstation
+Mean = 850.968 ns, StdErr = 7.535 ns (0.89%), N = 29, StdDev = 40.577 ns
+Min = 791.331 ns, Q1 = 819.145 ns, Median = 839.644 ns, Q3 = 879.833 ns, Max = 928.584 ns
+IQR = 60.688 ns, LowerFence = 728.112 ns, UpperFence = 970.866 ns
+ConfidenceInterval = [823.285 ns; 878.651 ns] (CI 99.9%), Margin = 27.683 ns (3.25% of Mean)
+Skewness = 0.28, Kurtosis = 1.77, MValue = 2.55
+-------------------- Histogram --------------------
+[773.996 ns ; 807.251 ns) | @@@@
+[807.251 ns ; 841.921 ns) | @@@@@@@@@@@
+[841.921 ns ; 869.404 ns) | @@@@
+[869.404 ns ; 904.073 ns) | @@@@@@@
+[904.073 ns ; 939.518 ns) | @@@
+---------------------------------------------------
+
+KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=ShardedMap, Load=Uniform, Clients=4]
+Runtime = .NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a; GC = Concurrent Workstation
+Mean = 40.234 ns, StdErr = 0.430 ns (1.07%), N = 27, StdDev = 2.234 ns
+Min = 37.188 ns, Q1 = 38.554 ns, Median = 39.679 ns, Q3 = 42.992 ns, Max = 43.526 ns
+IQR = 4.439 ns, LowerFence = 31.896 ns, UpperFence = 49.650 ns
+ConfidenceInterval = [38.641 ns; 41.828 ns] (CI 99.9%), Margin = 1.594 ns (3.96% of Mean)
+Skewness = 0.41, Kurtosis = 1.49, MValue = 3.13
+-------------------- Histogram --------------------
+[36.210 ns ; 37.886 ns) | @@
+[37.886 ns ; 39.841 ns) | @@@@@@@@@@@@@@@@
+[39.841 ns ; 41.941 ns) | 
+[41.941 ns ; 43.896 ns) | @@@@@@@@@
+---------------------------------------------------
+
+KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=ShardedMap, Load=Uniform, Clients=256]
+Runtime = .NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a; GC = Concurrent Workstation
+Mean = 45.148 ns, StdErr = 0.096 ns (0.21%), N = 28, StdDev = 0.508 ns
+Min = 44.353 ns, Q1 = 44.763 ns, Median = 45.050 ns, Q3 = 45.435 ns, Max = 46.310 ns
+IQR = 0.672 ns, LowerFence = 43.755 ns, UpperFence = 46.443 ns
+ConfidenceInterval = [44.794 ns; 45.503 ns] (CI 99.9%), Margin = 0.354 ns (0.79% of Mean)
+Skewness = 0.73, Kurtosis = 2.6, MValue = 2
+-------------------- Histogram --------------------
+[44.133 ns ; 45.272 ns) | @@@@@@@@@@@@@@@@@@@
+[45.272 ns ; 46.530 ns) | @@@@@@@@@
+---------------------------------------------------
+
+KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=ShardedMap, Load=HotKeys, Clients=4]
+Runtime = .NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a; GC = Concurrent Workstation
+Mean = 47.850 ns, StdErr = 0.189 ns (0.40%), N = 26, StdDev = 0.966 ns
+Min = 46.196 ns, Q1 = 46.580 ns, Median = 48.375 ns, Q3 = 48.497 ns, Max = 49.001 ns
+IQR = 1.918 ns, LowerFence = 43.703 ns, UpperFence = 51.373 ns
+ConfidenceInterval = [47.144 ns; 48.555 ns] (CI 99.9%), Margin = 0.706 ns (1.47% of Mean)
+Skewness = -0.7, Kurtosis = 1.64, MValue = 2
+-------------------- Histogram --------------------
+[45.988 ns ; 47.546 ns) | @@@@@@@@
+[47.546 ns ; 49.097 ns) | @@@@@@@@@@@@@@@@@@
+---------------------------------------------------
+
+KvBenchmark.Run: Job-LPFAQU(EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5) [Store=ShardedMap, Load=HotKeys, Clients=256]
+Runtime = .NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a; GC = Concurrent Workstation
+Mean = 76.342 ns, StdErr = 0.099 ns (0.13%), N = 29, StdDev = 0.534 ns
+Min = 75.193 ns, Q1 = 75.986 ns, Median = 76.413 ns, Q3 = 76.669 ns, Max = 77.536 ns
+IQR = 0.683 ns, LowerFence = 74.960 ns, UpperFence = 77.694 ns
+ConfidenceInterval = [75.977 ns; 76.706 ns] (CI 99.9%), Margin = 0.364 ns (0.48% of Mean)
+Skewness = -0.17, Kurtosis = 2.72, MValue = 2
+-------------------- Histogram --------------------
+[74.965 ns ; 77.764 ns) | @@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+---------------------------------------------------
+
+// * Summary *
+
+BenchmarkDotNet v0.15.8, macOS Tahoe 26.6 (25G72) [Darwin 25.6.0]
+Apple M5, 1 CPU, 10 logical and 10 physical cores
+.NET SDK 10.0.403
+  [Host]     : .NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+  Job-LPFAQU : .NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+
+EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0  IterationCount=10  IterationTime=1s  
+LaunchCount=3  WarmupCount=5  
+
+| Method | Store      | Load    | Clients | Mean        | Error     | StdDev    | Gen0   | Gen1   | Gen2   | Allocated |
+|------- |----------- |-------- |-------- |------------:|----------:|----------:|-------:|-------:|-------:|----------:|
+| Run    | KvStore    | Uniform | 4       |   873.82 ns |  6.272 ns |  8.995 ns | 0.0880 | 0.0190 | 0.0020 |     732 B |
+| Run    | KvStore    | Uniform | 256     |   713.00 ns | 66.496 ns | 95.367 ns | 0.0883 | 0.0350 | 0.0017 |     732 B |
+| Run    | KvStore    | HotKeys | 4       | 1,836.99 ns | 51.415 ns | 76.956 ns | 0.0875 | 0.0025 |      - |     732 B |
+| Run    | KvStore    | HotKeys | 256     |   850.97 ns | 27.683 ns | 40.577 ns | 0.0882 | 0.0300 |      - |     732 B |
+| Run    | ShardedMap | Uniform | 4       |    40.23 ns |  1.594 ns |  2.234 ns | 0.0048 | 0.0016 |      - |      40 B |
+| Run    | ShardedMap | Uniform | 256     |    45.15 ns |  0.354 ns |  0.508 ns | 0.0048 | 0.0024 |      - |      40 B |
+| Run    | ShardedMap | HotKeys | 4       |    47.85 ns |  0.706 ns |  0.966 ns | 0.0048 |      - |      - |      40 B |
+| Run    | ShardedMap | HotKeys | 256     |    76.34 ns |  0.364 ns |  0.534 ns | 0.0048 | 0.0005 |      - |      40 B |
+
+// * Warnings *
+MultimodalDistribution
+  KvBenchmark.Run: EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5 -> It seems that the distribution is bimodal (mValue = 3.8)
+  KvBenchmark.Run: EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5 -> It seems that the distribution can have several modes (mValue = 3.17)
+  KvBenchmark.Run: EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5 -> It seems that the distribution can have several modes (mValue = 3.13)
+
+// * Hints *
+Outliers
+  KvBenchmark.Run: EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5 -> 2 outliers were removed (910.68 ns, 930.03 ns)
+  KvBenchmark.Run: EnvironmentVariables=DOTNET_gcServer=0,DOTNET_gcConcurrent=0, IterationCount=10, IterationTime=1s, LaunchCount=3, WarmupCount=5 -> 1 outlier  was  removed (46.73 ns)
+
+// * Legends *
+  Store     : Value of the 'Store' parameter
+  Load      : Value of the 'Load' parameter
+  Clients   : Value of the 'Clients' parameter
+  Mean      : Arithmetic mean of all measurements
+  Error     : Half of 99.9% confidence interval
+  StdDev    : Standard deviation of all measurements
+  Gen0      : GC Generation 0 collects per 1000 operations
+  Gen1      : GC Generation 1 collects per 1000 operations
+  Gen2      : GC Generation 2 collects per 1000 operations
+  Allocated : Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)
+  1 ns      : 1 Nanosecond (0.000000001 sec)
+
+// * Diagnostic Output - MemoryDiagnoser *
+
+
+// ***** BenchmarkRunner: End *****
+Run time: 00:07:19 (439.63 sec), executed benchmarks: 8
+
+Global total time: 00:07:23 (443.59 sec), executed benchmarks: 8
+// * Artifacts cleanup *
+Artifacts cleanup is finished
