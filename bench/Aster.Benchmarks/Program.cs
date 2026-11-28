@@ -7,4 +7,10 @@ if (args is ["overload", .. var rest])
     return;
 }
 
+if (args is ["locality", .. var localityArgs])
+{
+    LocalityExperiment.Run(localityArgs);
+    return;
+}
+
 BenchmarkSwitcher.FromAssembly(typeof(Program).Assembly).Run(args);
