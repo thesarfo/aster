@@ -1,0 +1,13 @@
+scheduler     load      run  ns/msg     turns  migrate/turn  cross/turn  steal/turn  inject/turn
+SharedQueue   ring        1   363.6   3224303         0.732       0.727       0.000        0.000
+SharedQueue   ring        2   283.6   3414761         0.749       0.754       0.000        0.000
+SharedQueue   ring        3   280.1   3416796         0.750       0.755       0.000        0.000
+WorkStealing  ring        1    18.3    381922         0.814       0.050       0.045        0.015
+WorkStealing  ring        2    19.1    377681         0.807       0.059       0.054        0.014
+WorkStealing  ring        3    16.9    393642         0.808       0.046       0.041        0.016
+SharedQueue   fan-out     1  1837.7     20952         0.744       0.763       0.000        0.000
+SharedQueue   fan-out     2  1819.6     20785         0.738       0.754       0.000        0.000
+SharedQueue   fan-out     3  1818.2     20798         0.730       0.755       0.000        0.000
+WorkStealing  fan-out     1  1840.2     20420         0.816       0.745       0.745        0.001
+WorkStealing  fan-out     2  1840.4     20449         0.823       0.744       0.744        0.001
+WorkStealing  fan-out     3  1837.6     20464         0.823       0.745       0.745        0.001
