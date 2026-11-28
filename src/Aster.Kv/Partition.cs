@@ -14,8 +14,15 @@ namespace Aster.Kv;
 /// Reads that arrive while replies are held are held too, so a caller never sees a value that a
 /// crash could still take back.
 /// </para>
+/// <para>
+/// A snapshot writes the dictionary out and then empties the log, both in one turn, so no write
+/// can land between the two. If a crash comes after the snapshot but before the log is emptied,
+/// recovery replays those log records on top of the snapshot. That's harmless: each record sets
+/// or removes a key outright, so applying them a second time gives the same result.
+/// </para>
 /// </remarks>
-internal sealed class Partition(Dictionary<string, byte[]> data, WriteAheadLog? log) : Actor
+internal sealed class Partition(
+    Dictionary<string, byte[]> data, WriteAheadLog? log, string? snapshotPath, long? snapshotAfterBytes) : Actor
 {
     private readonly List<(ActorRef To, object Reply)> _held = [];
     private bool _flushQueued;
@@ -28,6 +35,8 @@ internal sealed class Partition(Dictionary<string, byte[]> data, WriteAheadLog? 
     public sealed record Delete(string Key, ActorRef ReplyTo);
 
     public sealed record Close(ActorRef ReplyTo);
+
+    public sealed record TakeSnapshot(ActorRef ReplyTo);
 
     public sealed record Found(byte[]? Value);
 
@@ -64,6 +73,16 @@ internal sealed class Partition(Dictionary<string, byte[]> data, WriteAheadLog? 
                 break;
             case FlushNow:
                 Flush();
+                if (log is not null && log.Length >= snapshotAfterBytes)
+                {
+                    WriteSnapshot();
+                }
+
+                break;
+            case TakeSnapshot snapshot:
+                Flush();
+                WriteSnapshot();
+                snapshot.ReplyTo.Tell(Ack.Instance);
                 break;
             case Close close:
                 Flush();
@@ -107,6 +126,17 @@ internal sealed class Partition(Dictionary<string, byte[]> data, WriteAheadLog? 
         }
 
         _held.Clear();
+    }
+
+    private void WriteSnapshot()
+    {
+        if (log is null || snapshotPath is null)
+        {
+            return;
+        }
+
+        Snapshot.Write(snapshotPath, data);
+        log.Reset();
     }
 
     private void CloseLog()
