@@ -5,6 +5,19 @@ public sealed class KvStoreOptions
     public int Partitions { get; init; } = 8;
 
     public TimeSpan RequestTimeout { get; init; } = TimeSpan.FromSeconds(5);
+
+    /// <summary>
+    /// Where each partition keeps its write-ahead log. Null keeps everything in memory only.
+    /// Reopening a directory needs the same <see cref="Partitions"/>, or keys would land in the
+    /// wrong partition.
+    /// </summary>
+    public string? Directory { get; init; }
+
+    /// <summary>
+    /// Whether a flush waits for the disk (fsync) or only hands the data to the OS. Without it, a
+    /// process crash loses nothing acknowledged, but a power cut can.
+    /// </summary>
+    public bool SyncToDisk { get; init; } = true;
 }
 
 /// <summary>
@@ -13,21 +26,71 @@ public sealed class KvStoreOptions
 /// can run in parallel on different workers.
 /// </summary>
 /// <remarks>
+/// <para>
 /// Values are copied on the way in and on the way out, so callers can reuse their buffers and
 /// can't change stored data by accident.
+/// </para>
+/// <para>
+/// With <see cref="KvStoreOptions.Directory"/> set, a put or delete completes only after it is in
+/// the partition's log and flushed, and opening the store replays the logs.
+/// </para>
 /// </remarks>
-public sealed class KvStore : IDisposable
+public sealed class KvStore : IDisposable, IAsyncDisposable
 {
+    private const string MetaFile = "store.meta";
+
     private readonly ActorRef[] _partitions;
+    private readonly WriteAheadLog?[] _logs;
     private readonly TimeSpan _timeout;
+    private int _disposed;
 
     public KvStore(ActorSystem system, KvStoreOptions? options = null)
     {
         options ??= new KvStoreOptions();
         ArgumentOutOfRangeException.ThrowIfLessThan(options.Partitions, 1);
         _timeout = options.RequestTimeout;
-        _partitions = Enumerable.Range(0, options.Partitions).Select(_ => system.Spawn(() => new Partition())).ToArray();
+
+        var datas = new Dictionary<string, byte[]>[options.Partitions];
+        var logs = new WriteAheadLog?[options.Partitions];
+        try
+        {
+            if (options.Directory is { } dir)
+            {
+                System.IO.Directory.CreateDirectory(dir);
+                CheckPartitionCount(dir, options.Partitions);
+            }
+
+            for (var i = 0; i < options.Partitions; i++)
+            {
+                datas[i] = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+                if (options.Directory is { } d)
+                {
+                    logs[i] = WriteAheadLog.Open(Path.Combine(d, $"partition-{i}.log"), datas[i], options.SyncToDisk);
+                    DiscardedBytes += logs[i]!.DiscardedBytes;
+                }
+            }
+        }
+        catch
+        {
+            foreach (var log in logs)
+            {
+                log?.Dispose();
+            }
+
+            throw;
+        }
+
+        _logs = logs;
+        _partitions = new ActorRef[options.Partitions];
+        for (var i = 0; i < options.Partitions; i++)
+        {
+            var (data, log) = (datas[i], logs[i]);
+            _partitions[i] = system.Spawn(() => new Partition(data, log));
+        }
     }
+
+    /// <summary>Bytes of half-written records cut from the end of the logs when the store opened.</summary>
+    public long DiscardedBytes { get; }
 
     public async Task<byte[]?> GetAsync(string key)
     {
@@ -45,13 +108,20 @@ public sealed class KvStore : IDisposable
     public Task<bool> DeleteAsync(string key) =>
         PartitionFor(key).Ask<bool>(reply => new Partition.Delete(key, reply), _timeout);
 
-    public void Dispose()
+    internal long LogFlushes => _logs.Sum(log => log?.Flushes ?? 0);
+
+    /// <summary>Flushes and closes every partition's log, then stops the partitions.</summary>
+    public async ValueTask DisposeAsync()
     {
-        foreach (var partition in _partitions)
+        if (Interlocked.Exchange(ref _disposed, 1) == 1)
         {
-            partition.Stop();
+            return;
         }
+
+        await Task.WhenAll(_partitions.Select(p => p.Ask<Partition.Ack>(reply => new Partition.Close(reply), _timeout)));
     }
+
+    public void Dispose() => DisposeAsync().AsTask().GetAwaiter().GetResult();
 
     internal int PartitionIndex(string key) => (int)(StableHash(key) % (uint)_partitions.Length);
 
@@ -66,6 +136,24 @@ public sealed class KvStore : IDisposable
         }
 
         return hash;
+    }
+
+    private static void CheckPartitionCount(string dir, int partitions)
+    {
+        var path = Path.Combine(dir, MetaFile);
+        var expected = $"partitions={partitions}";
+        if (!File.Exists(path))
+        {
+            File.WriteAllText(path, expected);
+            return;
+        }
+
+        var actual = File.ReadAllText(path).Trim();
+        if (actual != expected)
+        {
+            throw new InvalidOperationException(
+                $"{dir} was created with {actual}, not {expected}. Keys would map to the wrong partitions.");
+        }
     }
 
     private ActorRef PartitionFor(string key)
