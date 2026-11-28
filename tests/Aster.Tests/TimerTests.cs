@@ -32,7 +32,7 @@ public class TimerTests
         var actor = system.Spawn(() => inbox);
 
         // One cancelled straight away (dropped before it reaches the wheel), one cancelled after
-        // it's already sitting in a bucket (dropped when its tick comes round).
+        // it's already sitting in a bucket.
         system.ScheduleOnce(TimeSpan.FromMilliseconds(30), actor, "cancelled early").Cancel();
         var late = system.ScheduleOnce(TimeSpan.FromMilliseconds(60), actor, "cancelled late");
         system.ScheduleOnce(TimeSpan.FromMilliseconds(90), actor, "kept");
@@ -42,6 +42,47 @@ public class TimerTests
         await Within(inbox.Done.Task);
         await Task.Delay(50, TestContext.Current.CancellationToken);
         Assert.Equal(["kept"], inbox.Received);
+    }
+
+    // Cancelled timers used to stay in their bucket until the wheel next passed it, up to 512 ticks
+    // later: about 25 s with a 50 ms tick. Now they leave on the wheel thread's next pass.
+    [Fact]
+    public async Task CancelledTimersLeaveTheWheelStraightAway()
+    {
+        const int timers = 10_000;
+        using var system = new ActorSystem(SlowTicks);
+        var handles = Enumerable.Range(0, timers)
+            .Select(_ => system.Timers.Schedule(TimeSpan.FromHours(1), () => { }))
+            .ToList();
+        await WaitUntil(() => system.Timers.Waiting == timers);
+
+        handles.ForEach(h => h.Cancel());
+
+        await WaitUntil(() => system.Timers.Waiting == 0);
+    }
+
+    [Fact]
+    public async Task CancellingAPeriodicTimerRemovesItsNextFiring()
+    {
+        using var system = new ActorSystem(SlowTicks);
+        var timer = system.Timers.SchedulePeriodic(TimeSpan.FromMilliseconds(5), TimeSpan.FromMinutes(10), () => { });
+        await WaitUntil(() => system.Timers.Waiting == 1);
+
+        timer.Cancel();
+
+        await WaitUntil(() => system.Timers.Waiting == 0);
+    }
+
+    private static readonly ActorSystemOptions SlowTicks = new() { TimerTick = TimeSpan.FromMilliseconds(50) };
+
+    private static async Task WaitUntil(Func<bool> condition)
+    {
+        var start = Stopwatch.GetTimestamp();
+        while (!condition())
+        {
+            Assert.True(Stopwatch.GetElapsedTime(start) < Timeout, "condition never became true");
+            await Task.Delay(5, TestContext.Current.CancellationToken);
+        }
     }
 
     [Fact]
