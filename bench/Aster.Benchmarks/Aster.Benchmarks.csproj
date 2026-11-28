@@ -8,5 +8,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/Aster/Aster.csproj" />
+    <ProjectReference Include="../../src/Aster.Kv/Aster.Kv.csproj" />
   </ItemGroup>
 </Project>
