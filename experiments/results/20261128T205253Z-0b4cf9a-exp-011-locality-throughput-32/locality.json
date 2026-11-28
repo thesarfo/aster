@@ -1,0 +1,152 @@
+{
+  "workers": 4,
+  "throughput": 32,
+  "runs": 3,
+  "passes": 20,
+  "results": [
+    {
+      "Scheduler": "SharedQueue",
+      "Load": "ring",
+      "Run": 1,
+      "Messages": 4000000,
+      "NsPerMessage": 363.55705,
+      "Turns": 3224303,
+      "MigrationsPerTurn": 0.7315974956447951,
+      "CrossWorkerHandoffsPerTurn": 0.7267300870916908,
+      "StealsPerTurn": 0,
+      "InjectedPerTurn": 0
+    },
+    {
+      "Scheduler": "SharedQueue",
+      "Load": "ring",
+      "Run": 2,
+      "Messages": 4000000,
+      "NsPerMessage": 283.617225,
+      "Turns": 3414761,
+      "MigrationsPerTurn": 0.7494790997085887,
+      "CrossWorkerHandoffsPerTurn": 0.7535476128490398,
+      "StealsPerTurn": 0,
+      "InjectedPerTurn": 0
+    },
+    {
+      "Scheduler": "SharedQueue",
+      "Load": "ring",
+      "Run": 3,
+      "Messages": 4000000,
+      "NsPerMessage": 280.107375,
+      "Turns": 3416796,
+      "MigrationsPerTurn": 0.7500479981830932,
+      "CrossWorkerHandoffsPerTurn": 0.7550193221954135,
+      "StealsPerTurn": 0,
+      "InjectedPerTurn": 0
+    },
+    {
+      "Scheduler": "WorkStealing",
+      "Load": "ring",
+      "Run": 1,
+      "Messages": 4000000,
+      "NsPerMessage": 18.32695,
+      "Turns": 381922,
+      "MigrationsPerTurn": 0.8139436848361707,
+      "CrossWorkerHandoffsPerTurn": 0.05030084676975927,
+      "StealsPerTurn": 0.04517938217751269,
+      "InjectedPerTurn": 0.014730756541911699
+    },
+    {
+      "Scheduler": "WorkStealing",
+      "Load": "ring",
+      "Run": 2,
+      "Messages": 4000000,
+      "NsPerMessage": 19.05375,
+      "Turns": 377681,
+      "MigrationsPerTurn": 0.8071600106968579,
+      "CrossWorkerHandoffsPerTurn": 0.05886978693659464,
+      "StealsPerTurn": 0.05420976962039393,
+      "InjectedPerTurn": 0.014451349154445153
+    },
+    {
+      "Scheduler": "WorkStealing",
+      "Load": "ring",
+      "Run": 3,
+      "Messages": 4000000,
+      "NsPerMessage": 16.9255,
+      "Turns": 393642,
+      "MigrationsPerTurn": 0.8081632549372272,
+      "CrossWorkerHandoffsPerTurn": 0.04616885393326932,
+      "StealsPerTurn": 0.040557155994533106,
+      "InjectedPerTurn": 0.01646165805478074
+    },
+    {
+      "Scheduler": "SharedQueue",
+      "Load": "fan-out",
+      "Run": 1,
+      "Messages": 400000,
+      "NsPerMessage": 1837.7475,
+      "Turns": 20952,
+      "MigrationsPerTurn": 0.7440339824360442,
+      "CrossWorkerHandoffsPerTurn": 0.7632684230622375,
+      "StealsPerTurn": 0,
+      "InjectedPerTurn": 0
+    },
+    {
+      "Scheduler": "SharedQueue",
+      "Load": "fan-out",
+      "Run": 2,
+      "Messages": 400000,
+      "NsPerMessage": 1819.63025,
+      "Turns": 20785,
+      "MigrationsPerTurn": 0.7375511185951408,
+      "CrossWorkerHandoffsPerTurn": 0.754390185229733,
+      "StealsPerTurn": 0,
+      "InjectedPerTurn": 0
+    },
+    {
+      "Scheduler": "SharedQueue",
+      "Load": "fan-out",
+      "Run": 3,
+      "Messages": 400000,
+      "NsPerMessage": 1818.2425,
+      "Turns": 20798,
+      "MigrationsPerTurn": 0.7298778728723916,
+      "CrossWorkerHandoffsPerTurn": 0.7552168477738244,
+      "StealsPerTurn": 0,
+      "InjectedPerTurn": 0
+    },
+    {
+      "Scheduler": "WorkStealing",
+      "Load": "fan-out",
+      "Run": 1,
+      "Messages": 400000,
+      "NsPerMessage": 1840.18675,
+      "Turns": 20420,
+      "MigrationsPerTurn": 0.8155239960822723,
+      "CrossWorkerHandoffsPerTurn": 0.7446131243878551,
+      "StealsPerTurn": 0.7446131243878551,
+      "InjectedPerTurn": 0.0009794319294809011
+    },
+    {
+      "Scheduler": "WorkStealing",
+      "Load": "fan-out",
+      "Run": 2,
+      "Messages": 400000,
+      "NsPerMessage": 1840.3875,
+      "Turns": 20449,
+      "MigrationsPerTurn": 0.8229253264218299,
+      "CrossWorkerHandoffsPerTurn": 0.7444862829478214,
+      "StealsPerTurn": 0.7444862829478214,
+      "InjectedPerTurn": 0.0009780429360848942
+    },
+    {
+      "Scheduler": "WorkStealing",
+      "Load": "fan-out",
+      "Run": 3,
+      "Messages": 400000,
+      "NsPerMessage": 1837.57575,
+      "Turns": 20464,
+      "MigrationsPerTurn": 0.8232017200938233,
+      "CrossWorkerHandoffsPerTurn": 0.7448690383111806,
+      "StealsPerTurn": 0.7448690383111806,
+      "InjectedPerTurn": 0.000977326035965598
+    }
+  ]
+}
