@@ -82,6 +82,11 @@ internal sealed class ActorCell
 
     public ActorCell? Parent { get; }
 
+    // Scheduler bookkeeping for SchedulerStats. LastWorker is written at the start of a turn and
+    // ScheduledFrom by whoever won the scheduled flag, so neither is ever written by two threads at once.
+    public int LastWorker = -1;
+    public int ScheduledFrom = -1;
+
     public void Enqueue(object message)
     {
         if (Volatile.Read(ref _terminated) == 1)

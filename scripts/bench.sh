@@ -66,13 +66,14 @@ cat > "$out/env.json" <<EOF
 }
 EOF
 
-if [[ ${RUNNER:-bdn} == overload ]]; then
-  # The overload experiment runs in this process, so ENV_VARS (KEY:VALUE) become real env vars.
+runner=${RUNNER:-bdn}
+if [[ $runner != bdn ]]; then
+  # Standalone experiments run in this process, so ENV_VARS (KEY:VALUE) become real env vars.
   for kv in ${ENV_VARS:-}; do
     export "${kv%%:*}=${kv#*:}"
   done
   # shellcheck disable=SC2086
-  dotnet run -c Release --project bench/Aster.Benchmarks -- overload out="$out" $OVERLOAD_ARGS | tee "$out/overload.log"
+  dotnet run -c Release --project bench/Aster.Benchmarks -- "$runner" out="$out" ${RUNNER_ARGS:-${OVERLOAD_ARGS:-}} | tee "$out/$runner.log"
 else
   # BenchmarkDotNet needs Release builds; it refuses to run Debug.
   # shellcheck disable=SC2086

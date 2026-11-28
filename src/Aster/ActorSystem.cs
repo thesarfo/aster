@@ -51,6 +51,8 @@ public sealed class ActorSystem : IDisposable
 
     public long DeadLetters => Interlocked.Read(ref _deadLetters);
 
+    public SchedulerStats SchedulerStats => _scheduler.Stats;
+
     /// <summary>Spawns a top-level actor. The factory is called again on every restart.</summary>
     public ActorRef Spawn<T>(Func<T> factory) where T : Actor => CreateCell(factory, parent: null).Self;
 

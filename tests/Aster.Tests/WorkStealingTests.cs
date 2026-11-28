@@ -105,6 +105,31 @@ public class WorkStealingTests
 
         await Task.Run(() => done.Wait(Timeout), TestContext.Current.CancellationToken);
         Assert.True(threads.Count > 1, $"ran on {threads.Count} worker(s)");
+        Assert.True(system.SchedulerStats.Steals > 0);
+    }
+
+    [Theory]
+    [InlineData(SchedulerKind.SharedQueue)]
+    [InlineData(SchedulerKind.WorkStealing)]
+    public async Task OneWorkerCountsEveryTurnAndNeverMigrates(SchedulerKind scheduler)
+    {
+        const int messages = 1_000;
+        using var system = new ActorSystem(new ActorSystemOptions { Scheduler = scheduler });
+        var threads = new ConcurrentDictionary<int, bool>();
+        var done = new CountdownEvent(messages);
+        var actor = system.Spawn(() => new Busy(threads, done, sleep: false));
+
+        for (var i = 0; i < messages; i++)
+        {
+            actor.Tell(i);
+        }
+
+        await Task.Run(() => done.Wait(Timeout), TestContext.Current.CancellationToken);
+        var stats = system.SchedulerStats;
+        Assert.True(stats.Turns >= 1, $"{stats.Turns} turns");
+        Assert.Equal(0, stats.Migrations);
+        Assert.Equal(0, stats.CrossWorkerHandoffs);
+        Assert.Equal(0, stats.Steals);
     }
 
     private sealed class FanOut(ActorRef[] children) : Actor
@@ -118,12 +143,16 @@ public class WorkStealingTests
         }
     }
 
-    private sealed class Busy(ConcurrentDictionary<int, bool> threads, CountdownEvent done) : Actor
+    private sealed class Busy(ConcurrentDictionary<int, bool> threads, CountdownEvent done, bool sleep = true) : Actor
     {
         protected override void Receive(object message)
         {
             threads.TryAdd(Environment.CurrentManagedThreadId, true);
-            Thread.Sleep(1);
+            if (sleep)
+            {
+                Thread.Sleep(1);
+            }
+
             done.Signal();
         }
     }

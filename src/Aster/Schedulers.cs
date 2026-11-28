@@ -6,6 +6,68 @@ namespace Aster;
 internal interface IScheduler : IDisposable
 {
     void Schedule(ActorCell cell);
+
+    SchedulerStats Stats { get; }
+}
+
+/// <summary>
+/// Counts since the system started. Each worker keeps its own, so reading them while actors
+/// are running gives a slightly stale total.
+/// </summary>
+/// <param name="Migrations">Turns that ran on a different worker from the actor's previous turn.</param>
+/// <param name="CrossWorkerHandoffs">Turns scheduled from inside one worker's turn and run on another worker.</param>
+/// <param name="FromInjectionQueue">Work-stealing only: turns taken from the queue that outside threads and busy actors use.</param>
+/// <param name="Steals">Work-stealing only: turns taken from another worker's deque.</param>
+public readonly record struct SchedulerStats(
+    long Turns, long Migrations, long CrossWorkerHandoffs, long FromInjectionQueue, long Steals)
+{
+    public static SchedulerStats operator -(SchedulerStats a, SchedulerStats b) => new(
+        a.Turns - b.Turns, a.Migrations - b.Migrations, a.CrossWorkerHandoffs - b.CrossWorkerHandoffs,
+        a.FromInjectionQueue - b.FromInjectionQueue, a.Steals - b.Steals);
+}
+
+/// <summary>Per-worker counters. Only the owning worker writes them.</summary>
+internal sealed class WorkerCounters
+{
+    public long Turns;
+    public long Migrations;
+    public long CrossWorkerHandoffs;
+    public long FromInjectionQueue;
+    public long Steals;
+
+    public void CountTurn(ActorCell cell, int worker)
+    {
+        Turns++;
+        if (cell.ScheduledFrom >= 0 && cell.ScheduledFrom != worker)
+        {
+            CrossWorkerHandoffs++;
+        }
+
+        if (cell.LastWorker != worker)
+        {
+            if (cell.LastWorker >= 0)
+            {
+                Migrations++;
+            }
+
+            cell.LastWorker = worker;
+        }
+    }
+
+    public static SchedulerStats Sum(IEnumerable<WorkerCounters> all)
+    {
+        long turns = 0, migrations = 0, handoffs = 0, injected = 0, steals = 0;
+        foreach (var c in all)
+        {
+            turns += Volatile.Read(ref c.Turns);
+            migrations += Volatile.Read(ref c.Migrations);
+            handoffs += Volatile.Read(ref c.CrossWorkerHandoffs);
+            injected += Volatile.Read(ref c.FromInjectionQueue);
+            steals += Volatile.Read(ref c.Steals);
+        }
+
+        return new SchedulerStats(turns, migrations, handoffs, injected, steals);
+    }
 }
 
 /// <summary>
@@ -14,8 +76,15 @@ internal interface IScheduler : IDisposable
 /// </summary>
 internal sealed class SharedQueueScheduler : IScheduler
 {
+    [ThreadStatic]
+    private static SharedQueueScheduler? t_owner;
+
+    [ThreadStatic]
+    private static int t_index;
+
     private readonly Queue<ActorCell> _runQueue = new();
     private readonly Thread[] _workers;
+    private readonly WorkerCounters[] _counters;
     private readonly int _throughput;
     private bool _stopping;
 
@@ -25,15 +94,21 @@ internal sealed class SharedQueueScheduler : IScheduler
         ArgumentOutOfRangeException.ThrowIfLessThan(throughput, 1);
         _throughput = throughput;
         _workers = new Thread[workerCount];
+        _counters = new WorkerCounters[workerCount];
         for (var i = 0; i < workerCount; i++)
         {
-            _workers[i] = new Thread(Run) { IsBackground = true, Name = $"aster-worker-{i}" };
+            var index = i;
+            _counters[i] = new WorkerCounters();
+            _workers[i] = new Thread(() => Run(index)) { IsBackground = true, Name = $"aster-worker-{i}" };
             _workers[i].Start();
         }
     }
 
+    public SchedulerStats Stats => WorkerCounters.Sum(_counters);
+
     public void Schedule(ActorCell cell)
     {
+        cell.ScheduledFrom = t_owner == this ? t_index : -1;
         lock (_runQueue)
         {
             _runQueue.Enqueue(cell);
@@ -58,8 +133,11 @@ internal sealed class SharedQueueScheduler : IScheduler
         }
     }
 
-    private void Run()
+    private void Run(int index)
     {
+        t_owner = this;
+        t_index = index;
+        var counters = _counters[index];
         while (true)
         {
             ActorCell cell;
@@ -78,6 +156,7 @@ internal sealed class SharedQueueScheduler : IScheduler
                 cell = _runQueue.Dequeue();
             }
 
+            counters.CountTurn(cell, index);
             cell.RunTurn(_throughput);
         }
     }
@@ -134,7 +213,9 @@ internal sealed class WorkStealingScheduler : IScheduler
     public void Schedule(ActorCell cell)
     {
         var worker = t_worker;
-        if (worker is not null && worker.Scheduler == this && worker.Current != cell)
+        var fromWorker = worker is not null && worker.Scheduler == this;
+        cell.ScheduledFrom = fromWorker ? worker!.Index : -1;
+        if (fromWorker && worker!.Current != cell)
         {
             worker.Deque.Push(cell);
         }
@@ -145,6 +226,8 @@ internal sealed class WorkStealingScheduler : IScheduler
 
         WakeOne();
     }
+
+    public SchedulerStats Stats => WorkerCounters.Sum(_workers.Select(w => w.Counters));
 
     public void Dispose()
     {
@@ -170,6 +253,7 @@ internal sealed class WorkStealingScheduler : IScheduler
                 continue;
             }
 
+            worker.Counters.CountTurn(cell, worker.Index);
             worker.Current = cell;
             cell.RunTurn(_throughput);
             worker.Current = null;
@@ -180,10 +264,28 @@ internal sealed class WorkStealingScheduler : IScheduler
     {
         if (++worker.Turns % InjectionCheckInterval == 0 && _injected.TryDequeue(out cell!))
         {
+            worker.Counters.FromInjectionQueue++;
             return true;
         }
 
-        return worker.Deque.TryPop(out cell) || _injected.TryDequeue(out cell!) || TrySteal(worker, out cell);
+        if (worker.Deque.TryPop(out cell))
+        {
+            return true;
+        }
+
+        if (_injected.TryDequeue(out cell!))
+        {
+            worker.Counters.FromInjectionQueue++;
+            return true;
+        }
+
+        if (TrySteal(worker, out cell))
+        {
+            worker.Counters.Steals++;
+            return true;
+        }
+
+        return false;
     }
 
     private bool TrySteal(Worker thief, out ActorCell cell)
@@ -295,11 +397,14 @@ internal sealed class WorkStealingScheduler : IScheduler
         public Worker(WorkStealingScheduler scheduler, int index)
         {
             Scheduler = scheduler;
+            Index = index;
             Random = new Random(index);
             Thread = new Thread(() => scheduler.Run(this)) { IsBackground = true, Name = $"aster-worker-{index}" };
         }
 
         public WorkStealingScheduler Scheduler { get; }
+        public int Index { get; }
+        public WorkerCounters Counters { get; } = new();
         public WorkStealingDeque<ActorCell> Deque { get; } = new();
         public Random Random { get; }
         public Thread Thread { get; }
