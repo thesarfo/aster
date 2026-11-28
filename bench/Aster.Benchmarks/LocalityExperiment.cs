@@ -18,6 +18,7 @@ internal static class LocalityExperiment
     {
         var options = args.Select(a => a.Split('=', 2)).ToDictionary(p => p[0], p => p[1]);
         var workers = int.Parse(Get(options, "workers", "4"));
+        var throughput = int.Parse(Get(options, "throughput", "1"));
         var runs = int.Parse(Get(options, "runs", "3"));
         var passes = int.Parse(Get(options, "passes", "20"));
         var outDir = options["out"];
@@ -30,7 +31,7 @@ internal static class LocalityExperiment
             {
                 for (var run = 1; run <= runs; run++)
                 {
-                    var r = RunOne(scheduler, load, workers, passes, run);
+                    var r = RunOne(scheduler, load, workers, throughput, passes, run);
                     results.Add(r);
                     Console.WriteLine(
                         $"{r.Scheduler,-13} {r.Load,-8} {r.Run,4} {r.NsPerMessage,7:F1} {r.Turns,9} " +
@@ -41,12 +42,17 @@ internal static class LocalityExperiment
 
         File.WriteAllText(
             Path.Combine(outDir, "locality.json"),
-            JsonSerializer.Serialize(new { workers, runs, passes, results }, new JsonSerializerOptions { WriteIndented = true }));
+            JsonSerializer.Serialize(new { workers, throughput, runs, passes, results }, new JsonSerializerOptions { WriteIndented = true }));
     }
 
-    private static Result RunOne(SchedulerKind scheduler, string load, int workers, int passes, int run)
+    private static Result RunOne(SchedulerKind scheduler, string load, int workers, int throughput, int passes, int run)
     {
-        using var system = new ActorSystem(new ActorSystemOptions { WorkerCount = workers, Scheduler = scheduler });
+        using var system = new ActorSystem(new ActorSystemOptions
+        {
+            WorkerCount = workers,
+            Throughput = throughput,
+            Scheduler = scheduler,
+        });
         var workload = load == "ring" ? Ring(system) : FanOut(system);
 
         workload.Pass();
