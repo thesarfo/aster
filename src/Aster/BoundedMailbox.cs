@@ -41,7 +41,6 @@ public sealed class BoundedMailbox : IMailbox
 
     public int Capacity => _items.Length;
 
-    /// <summary>Messages thrown away because the mailbox was full (Drop policy only).</summary>
     public long Dropped
     {
         get
@@ -55,10 +54,8 @@ public sealed class BoundedMailbox : IMailbox
 
     public void Push(object message)
     {
-        // Thrown here, after the lock is released. Building and unwinding an exception takes
-        // microseconds, and holding the lock that long stops the actor from taking its next
-        // message. The overload experiment caught this: with the throw inside the lock, the actor
-        // slowed down so much that 74% of sends failed, against 41% dropped by the Drop policy.
+        // Throw after the lock is released. An exception takes microseconds to build and unwind,
+        // and holding the lock that long stops the actor from taking its next message.
         if (!TryAdd(message))
         {
             throw new MailboxFullException();

@@ -9,19 +9,22 @@ public class MultiWorkerTests
 
     private static Task Within(Task task) => task.WaitAsync(Timeout, TestContext.Current.CancellationToken);
 
-    private static ActorSystemOptions Options(string mailbox) =>
-        new() { WorkerCount = Workers, MailboxFactory = () => Mailboxes.Create(mailbox) };
+    private static ActorSystemOptions Options(string mailbox, SchedulerKind scheduler) =>
+        new() { WorkerCount = Workers, Scheduler = scheduler, MailboxFactory = () => Mailboxes.Create(mailbox) };
 
     [Theory]
-    [InlineData("lock")]
-    [InlineData("mpsc")]
-    [InlineData("bounded")]
-    public async Task NoActorRunsOnTwoWorkersAtOnce(string mailbox)
+    [InlineData("lock", SchedulerKind.SharedQueue)]
+    [InlineData("mpsc", SchedulerKind.SharedQueue)]
+    [InlineData("bounded", SchedulerKind.SharedQueue)]
+    [InlineData("lock", SchedulerKind.WorkStealing)]
+    [InlineData("mpsc", SchedulerKind.WorkStealing)]
+    [InlineData("bounded", SchedulerKind.WorkStealing)]
+    public async Task NoActorRunsOnTwoWorkersAtOnce(string mailbox, SchedulerKind scheduler)
     {
         const int actors = 16;
         const int senders = 8;
         const int perSenderPerActor = 2_000;
-        using var system = new ActorSystem(Options(mailbox));
+        using var system = new ActorSystem(Options(mailbox, scheduler));
 
         var probes = Enumerable.Range(0, actors).Select(_ => new OverlapProbe(senders * perSenderPerActor)).ToList();
         var refs = probes.Select(probe => system.Spawn(() => probe)).ToList();
@@ -42,14 +45,17 @@ public class MultiWorkerTests
     }
 
     [Theory]
-    [InlineData("lock")]
-    [InlineData("mpsc")]
-    [InlineData("bounded")]
-    public async Task EachSendersMessagesArriveInOrder(string mailbox)
+    [InlineData("lock", SchedulerKind.SharedQueue)]
+    [InlineData("mpsc", SchedulerKind.SharedQueue)]
+    [InlineData("bounded", SchedulerKind.SharedQueue)]
+    [InlineData("lock", SchedulerKind.WorkStealing)]
+    [InlineData("mpsc", SchedulerKind.WorkStealing)]
+    [InlineData("bounded", SchedulerKind.WorkStealing)]
+    public async Task EachSendersMessagesArriveInOrder(string mailbox, SchedulerKind scheduler)
     {
         const int senders = 8;
         const int perSender = 20_000;
-        using var system = new ActorSystem(Options(mailbox));
+        using var system = new ActorSystem(Options(mailbox, scheduler));
         var checker = new OrderChecker(senders, perSender);
         var actor = system.Spawn(() => checker);
 
@@ -68,14 +74,17 @@ public class MultiWorkerTests
     // Every message crosses to whichever worker is free, so a lost wakeup would leave the ball
     // stuck in a mailbox and the test would time out.
     [Theory]
-    [InlineData("lock")]
-    [InlineData("mpsc")]
-    [InlineData("bounded")]
-    public async Task PingPongAcrossWorkersNeverStalls(string mailbox)
+    [InlineData("lock", SchedulerKind.SharedQueue)]
+    [InlineData("mpsc", SchedulerKind.SharedQueue)]
+    [InlineData("bounded", SchedulerKind.SharedQueue)]
+    [InlineData("lock", SchedulerKind.WorkStealing)]
+    [InlineData("mpsc", SchedulerKind.WorkStealing)]
+    [InlineData("bounded", SchedulerKind.WorkStealing)]
+    public async Task PingPongAcrossWorkersNeverStalls(string mailbox, SchedulerKind scheduler)
     {
         const int pairs = 8;
         const int roundTrips = 20_000;
-        using var system = new ActorSystem(Options(mailbox));
+        using var system = new ActorSystem(Options(mailbox, scheduler));
 
         var done = Enumerable.Range(0, pairs).Select(_ => new TaskCompletionSource()).ToList();
         foreach (var tcs in done)

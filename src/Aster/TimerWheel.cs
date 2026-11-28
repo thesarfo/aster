@@ -129,12 +129,10 @@ internal sealed class TimerWheel : IDisposable
                 {
                     if (_waiting == 0)
                     {
-                        // Nothing scheduled: sleep until someone adds a timer.
                         Monitor.Wait(_pending);
                     }
                     else
                     {
-                        // Sleep until the next tick starts, or until a new timer arrives.
                         var nextTickAt = _start + (_processedTick + 1) * _stopwatchTicksPerTick;
                         var sleep = Stopwatch.GetElapsedTime(Stopwatch.GetTimestamp(), nextTickAt);
                         if (sleep > TimeSpan.Zero)

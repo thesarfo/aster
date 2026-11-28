@@ -14,13 +14,16 @@ public class StressTests
     private const long MaxInFlight = 1_000_000;
 
     [Theory(Explicit = true)]
-    [InlineData("lock")]
-    [InlineData("mpsc")]
-    public async Task HundredMillionMessagesKeepOrderAndExclusivity(string mailbox)
+    [InlineData("lock", SchedulerKind.SharedQueue)]
+    [InlineData("mpsc", SchedulerKind.SharedQueue)]
+    [InlineData("lock", SchedulerKind.WorkStealing)]
+    [InlineData("mpsc", SchedulerKind.WorkStealing)]
+    public async Task HundredMillionMessagesKeepOrderAndExclusivity(string mailbox, SchedulerKind scheduler)
     {
         var options = new ActorSystemOptions
         {
             WorkerCount = Workers,
+            Scheduler = scheduler,
             Throughput = 32,
             MailboxFactory = () => Mailboxes.Create(mailbox),
         };

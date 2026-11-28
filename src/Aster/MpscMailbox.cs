@@ -17,10 +17,6 @@ namespace Aster;
 /// tries to schedule the actor, so it either schedules the actor itself or sees that someone else
 /// already has.
 /// </para>
-/// <para>
-/// This version allocates a node per message. An intrusive version, where the message is the
-/// node, would remove that, but needs a message base class.
-/// </para>
 /// </remarks>
 public sealed class MpscMailbox : IMailbox
 {

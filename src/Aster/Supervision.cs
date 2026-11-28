@@ -12,7 +12,6 @@ public enum Directive
     /// <summary>Replace the instance with a fresh one from the factory. The mailbox is kept.</summary>
     Restart,
 
-    /// <summary>Stop the child for good.</summary>
     Stop,
 }
 
@@ -25,7 +24,6 @@ public sealed class SupervisorStrategy
     /// <summary>Restart on any exception, at most 10 times a minute, with no delay.</summary>
     public static SupervisorStrategy Default { get; } = new();
 
-    /// <summary>Picks a directive from the exception.</summary>
     public Func<Exception, Directive> Decider { get; init; } = _ => Directive.Restart;
 
     /// <summary>
@@ -51,7 +49,6 @@ public sealed class SupervisorStrategy
             return TimeSpan.Zero;
         }
 
-        // 1st restart waits MinBackoff, 2nd waits 2x, 3rd 4x... capped at MaxBackoff.
         var factor = Math.Pow(2, Math.Min(restartsSoFar, 30));
         var delay = TimeSpan.FromTicks((long)Math.Min(MinBackoff.Ticks * factor, MaxBackoff.Ticks));
         return delay;
